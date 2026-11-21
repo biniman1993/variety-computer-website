@@ -27,8 +27,8 @@ export function ContactMap() {
       </svg>
 
       <div className="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-full">
-        <span className="absolute left-1/2 top-full h-3 w-3 -translate-x-1/2 translate-y-[-6px] rounded-full bg-[#ed1450]/25 animate-ping" />
-        <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#ed1450] text-white shadow-[0_12px_24px_rgba(237,20,80,0.4)]">
+        <span className="absolute left-1/2 top-full h-3 w-3 -translate-x-1/2 translate-y-[-6px] rounded-full bg-[#ff4500]/25 animate-ping" />
+        <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#ff4500] text-white shadow-[0_12px_24px_rgba(237,20,80,0.4)]">
           <MapPin size={26} strokeWidth={2.2} />
         </div>
       </div>

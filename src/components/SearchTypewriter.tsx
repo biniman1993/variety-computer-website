@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const phrases = ['computers', 'printers', 'networking equipment', 'accessories'];
+const phrases = ['Computers', 'Printers', 'Networking equipment', 'Accessories'];
 
 const TYPE_MS = 90;
 const DELETE_MS = 45;

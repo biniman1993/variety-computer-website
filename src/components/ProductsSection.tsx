@@ -106,7 +106,7 @@ export function ProductsSection() {
             return (
               <div key={category.label} className="scroll-mt-24">
                 <div className="mb-5 flex items-center justify-center gap-3">
-                  <span className="h-8 w-1 rounded-full bg-[#ed1450]" />
+                  <span className="h-8 w-1 rounded-full bg-[#ff4500]" />
                   <h3 className="text-[26px] font-extrabold tracking-[-0.04em] text-[#112746] sm:text-[32px]">{category.title}</h3>
                 </div>
                 <div className="grid gap-5 lg:grid-cols-[minmax(300px,0.78fr)_1.5fr]">
@@ -116,7 +116,7 @@ export function ProductsSection() {
                     <div className="relative z-10 mt-auto p-7 text-white sm:p-8">
                       <span className="product-feature-icon"><Icon size={27} /></span>
                       <h4 className="mt-4 text-[29px] font-extrabold tracking-[-0.04em]">{category.title}</h4>
-                      <span className="mt-3 block h-[3px] w-12 bg-[#ed1450]" />
+                      <span className="mt-3 block h-[3px] w-12 bg-[#ff4500]" />
                       <p className="mt-4 max-w-[310px] text-[15px] leading-7 text-white/85">{category.description}</p>
                     </div>
                   </div>

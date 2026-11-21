@@ -7,7 +7,7 @@ export function BrandMark() {
         <Send size={18} strokeWidth={2.5} className="-rotate-12" />
       </span>
       <span className="text-[20px] font-medium tracking-[-0.03em] text-white sm:text-[24px]">
-        Variety <span className="text-[#f00b12]">Computer</span>
+        Variety <span className="text-[#ff4500]">Computer</span>
       </span>
     </a>
   );

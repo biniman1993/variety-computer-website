@@ -71,7 +71,7 @@ export function ServicesSection() {
         <div className="reveal-up">
           <p className="section-kicker">What We Offer</p>
           <h2 className="mt-2 text-[38px] font-extrabold tracking-[-0.06em] sm:text-[52px]">Our Services</h2>
-          <span className="mx-auto mt-5 block h-[4px] w-24 bg-[#ed1450]" />
+          <span className="mx-auto mt-5 block h-[4px] w-24 bg-[#ff4500]" />
           <p className="mx-auto mt-5 max-w-[630px] text-[15px] leading-7 text-[#6c829d]">Complete technology solutions for businesses and organizations.</p>
         </div>
       </div>
@@ -85,9 +85,9 @@ export function ServicesSection() {
       </div>
 
       <div className="mx-auto mt-10 flex items-center justify-center gap-4 px-6 text-center text-[13px] font-semibold text-[#6c829d]">
-        <span className="h-px w-14 bg-[#ed1450]" />
+        <span className="h-px w-14 bg-[#ff4500]" />
         <span>Explore everything we can do for you</span>
-        <span className="h-px w-14 bg-[#ed1450]" />
+        <span className="h-px w-14 bg-[#ff4500]" />
       </div>
     </section>
   );

@@ -42,13 +42,15 @@ const locations: LocationCard[] = [
 
 interface ManagerCard {
   name: string;
+  role: string;
   phone: string;
-  email: string;
+  email?: string;
 }
 
 const managers: ManagerCard[] = [
-  { name: 'Mr. Meselu', phone: PHONE_PRIMARY, email: EMAIL },
-  { name: 'Mr. Tibebu Sium', phone: PHONE_SECONDARY, email: EMAIL },
+  { name: 'Mr. Meselu', role: 'Manager', phone: PHONE_PRIMARY, email: EMAIL },
+  { name: 'Mr. Tibebu Sium', role: 'Manager', phone: PHONE_SECONDARY, email: EMAIL },
+  { name: 'Biniyam Abera', role: 'IT Team Coordinator', phone: '0902914538' },
 ];
 
 export function ContactPage() {
@@ -61,8 +63,7 @@ export function ContactPage() {
           className="absolute inset-0 h-full w-full object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,26,53,0.55)_0%,rgba(7,26,53,0.92)_100%)]" />
-        <div className="absolute inset-x-0 top-0 h-[3px] bg-[#ed1450]" />
-        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[#ed1450]/60" />
+        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[#ff4500]/60" />
         <div className="relative z-10 mx-auto max-w-[1000px] px-6 text-center reveal-up">
           <p className="section-kicker">Contact Us</p>
           <h1 className="mt-3 text-[38px] font-extrabold leading-[1.1] tracking-[-0.06em] sm:text-[56px]">Let Us Connect</h1>
@@ -85,7 +86,7 @@ export function ContactPage() {
         <div className="text-center reveal-up">
           <p className="section-kicker">Our Locations</p>
           <h2 className="mt-2 text-[32px] font-extrabold tracking-[-0.05em] sm:text-[44px]">Find Us Easily</h2>
-          <span className="mx-auto mt-4 block h-[3px] w-20 bg-[#ed1450]" />
+          <span className="mx-auto mt-4 block h-[3px] w-20 bg-[#ff4500]" />
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-stretch">
@@ -116,18 +117,18 @@ export function ContactPage() {
           <div className="text-center reveal-up">
             <p className="section-kicker">Our Managers</p>
             <h2 className="mt-2 text-[32px] font-extrabold tracking-[-0.05em] sm:text-[44px]">Speak With a Manager</h2>
-            <span className="mx-auto mt-4 block h-[3px] w-20 bg-[#ed1450]" />
+            <span className="mx-auto mt-4 block h-[3px] w-20 bg-[#ff4500]" />
           </div>
 
-          <div className="mx-auto mt-12 grid max-w-[900px] gap-8 md:grid-cols-2">
-            {managers.map(({ name, phone, email }, index) => (
+          <div className="mx-auto mt-12 grid max-w-[1100px] gap-8 md:grid-cols-2 xl:grid-cols-3">
+            {managers.map(({ name, role, phone, email }, index) => (
               <article key={name} className="manager-card reveal-up" style={{ animationDelay: `${index * 90}ms` }}>
                 <span className="manager-avatar"><UserRound size={44} strokeWidth={1.8} /></span>
-                <p className="mt-5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#ed1450]">Manager</p>
+                <p className="mt-5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#ff4500]">{role}</p>
                 <h3 className="mt-2 text-[22px] font-extrabold tracking-[-0.03em] text-[#112746]">{name}</h3>
                 <div className="mt-6 grid w-full gap-3 border-t border-[#e4ebf2] pt-6 text-[14px]">
                   <a href={telHref(phone)} className="contact-row contact-link justify-center"><Phone size={17} /><span>{phone}</span></a>
-                  <a href={`mailto:${email}`} className="contact-row contact-link justify-center"><Mail size={17} /><span>{email}</span></a>
+                  {email && <a href={`mailto:${email}`} className="contact-row contact-link justify-center"><Mail size={17} /><span>{email}</span></a>}
                 </div>
               </article>
             ))}
@@ -135,8 +136,14 @@ export function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-[#ed1450] px-6 py-14 text-center text-white sm:px-10">
-        <div className="mx-auto max-w-[760px]">
+      <section className="relative overflow-hidden bg-[#ff4500] px-6 py-14 text-center text-white sm:px-10">
+        <img
+          src="https://images.pexels.com/photos/16230157/pexels-photo-16230157.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-70"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,26,53,0.9)_0%,rgba(7,26,53,0.72)_50%,rgba(7,26,53,0.9)_100%)]" />
+        <div className="relative z-10 mx-auto max-w-[760px]">
           <h2 className="text-[28px] font-extrabold tracking-[-0.04em] sm:text-[34px]">Ready to start a project with us?</h2>
           <p className="mt-3 text-[15px] leading-7 text-white/90">Our team is available during working hours to help you choose the right technology for your business.</p>
           <a href="#home" className="mt-7 inline-flex items-center gap-2 rounded-md bg-white px-6 py-3 text-[14px] font-extrabold text-[#c90d42] transition-all hover:-translate-y-1 hover:shadow-[0_14px_26px_rgba(0,0,0,0.18)]">

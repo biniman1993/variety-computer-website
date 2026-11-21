@@ -8,6 +8,7 @@ import { ClientsPage } from '@/pages/ClientsPage';
 import { Home } from '@/pages/Home';
 
 const BLOG_PREFIX = '#blog/';
+const CLIENTS_PREFIX = `${CLIENTS_HASH}/`;
 
 function App() {
   const [hash, setHash] = useState(window.location.hash);
@@ -23,13 +24,15 @@ function App() {
       window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
-    const target = hash.slice(1);
+    const target = hash.startsWith(CLIENTS_PREFIX)
+      ? hash.slice(CLIENTS_PREFIX.length)
+      : hash.slice(1);
     if (target) document.getElementById(target)?.scrollIntoView();
   }, [hash]);
 
   if (hash === CONTACT_HASH) return <ContactPage />;
   if (hash === ABOUT_HASH) return <AboutPage />;
-  if (hash === CLIENTS_HASH) return <ClientsPage />;
+  if (hash === CLIENTS_HASH || hash.startsWith(CLIENTS_PREFIX)) return <ClientsPage />;
   if (hash.startsWith(BLOG_PREFIX)) {
     const slug = hash.slice(BLOG_PREFIX.length);
     const post = getBlogPost(slug);

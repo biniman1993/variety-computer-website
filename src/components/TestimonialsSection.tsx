@@ -61,7 +61,7 @@ export function TestimonialsSection() {
         <div className="text-center reveal-up">
           <p className="section-kicker">What Our Clients Say</p>
           <h2 className="mx-auto mt-3 max-w-[850px] text-[31px] font-extrabold leading-[1.12] tracking-[-0.055em] sm:text-[45px]">Trusted by Organizations for Quality Technology and Reliable Service.</h2>
-          <span className="mx-auto mt-5 block h-[3px] w-20 bg-[#ed1450]" />
+          <span className="mx-auto mt-5 block h-[3px] w-20 bg-[#ff4500]" />
         </div>
 
         <div className="testimonial-stage mt-12">
@@ -79,14 +79,14 @@ export function TestimonialsSection() {
                       <p className="text-[12px] text-[#7287a1]">Technology partner</p>
                     </div>
                   </div>
-                  <Quote size={32} fill="currentColor" className="mt-5 text-[#ed1450] opacity-95" />
+                  <Quote size={32} fill="currentColor" className="mt-5 text-[#ff4500] opacity-95" />
                   <p className="mt-1 text-left text-[14px] leading-6 text-[#34557b]">{testimonial.quote}</p>
                   <div className="mt-5 flex items-end justify-between border-t border-[#dce6ef] pt-4">
                     <div className="text-left">
                       <p className="text-[12px] font-extrabold text-[#12345d]">{testimonial.organization}</p>
                       <p className="mt-1 text-[11px] text-[#7287a1]">{testimonial.department}</p>
                     </div>
-                    <span className="flex gap-0.5 text-[#ed1450]" aria-label="5 out of 5 stars">
+                    <span className="flex gap-0.5 text-[#ff4500]" aria-label="5 out of 5 stars">
                       {Array.from({ length: 5 }).map((_, index) => <Star key={index} size={14} fill="currentColor" strokeWidth={1.5} />)}
                     </span>
                   </div>
@@ -106,7 +106,7 @@ export function TestimonialsSection() {
         </div>
 
         <div className="mt-9 flex justify-center">
-          <a href="#contact-us" className="inline-flex items-center justify-center rounded-full bg-[#ed1450] px-7 py-3 text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(237,20,80,0.2)] transition hover:-translate-y-0.5 hover:bg-[#d90f46]">
+          <a href="#clients/recommendation-letters" className="inline-flex items-center justify-center rounded-full bg-[#ff4500] px-7 py-3 text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(255,69,0,0.2)] transition hover:-translate-y-0.5 hover:bg-[#e63e00]">
             Explore Our Projects
           </a>
         </div>

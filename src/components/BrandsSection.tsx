@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { Cpu } from 'lucide-react';
 
 const brands = [
   'HP',
@@ -28,7 +29,7 @@ function BrandRow({ hidden = false }: { hidden?: boolean }) {
     <div className="brands-row" aria-hidden={hidden}>
       {brands.map((brand, index) => (
         <div key={`${brand}-${hidden ? 'copy' : 'main'}`} className="brand-chip" style={{ '--brand-tilt': index % 2 === 0 ? '-2deg' : '2deg' } as CSSProperties}>
-          <span className="brand-dot" />
+          <Cpu className="brand-logo-mark" size={19} strokeWidth={2.2} aria-hidden="true" />
           <span>{brand}</span>
         </div>
       ))}
@@ -43,7 +44,7 @@ export function BrandsSection() {
         <div className="reveal-up">
           <p className="section-kicker">Trusted Technology Partners</p>
           <h2 className="mt-2 text-[32px] font-extrabold tracking-[-0.055em] sm:text-[44px]">Our Brands</h2>
-          <span className="mx-auto mt-4 block h-[3px] w-20 bg-[#ed1450]" />
+          <span className="mx-auto mt-4 block h-[3px] w-20 bg-[#ff4500]" />
           <p className="mx-auto mt-4 max-w-[580px] text-[15px] leading-7 text-[#7287a1]">We work with the world&apos;s leading technology brands to bring you quality you can trust.</p>
         </div>
       </div>

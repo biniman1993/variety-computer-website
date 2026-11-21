@@ -21,14 +21,20 @@ export function Footer() {
   };
 
   return (
-    <footer id="contact" className="site-footer">
-      <div className="mx-auto grid max-w-[1320px] gap-12 px-6 py-14 sm:px-10 lg:grid-cols-[1.1fr_0.8fr_0.9fr_1fr] lg:gap-10 lg:px-12 lg:py-16">
+    <footer id="contact" className="site-footer relative overflow-hidden">
+      <img
+        src="https://images.pexels.com/photos/37605911/pexels-photo-37605911.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        alt=""
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(3,3,3,0.9)_0%,rgba(3,3,3,0.76)_50%,rgba(3,3,3,0.9)_100%)]" />
+      <div className="relative z-10 mx-auto grid max-w-[1320px] gap-12 px-6 py-14 sm:px-10 lg:grid-cols-[1.1fr_0.8fr_0.9fr_1fr] lg:gap-10 lg:px-12 lg:py-16">
         <div>
           <BrandMark />
           <p className="mt-5 max-w-[330px] text-[13px] leading-6 text-[#c0cbd7]">Your Trusted IT Partner for Computers, Office Technology, Networking and Business Solutions.</p>
           <form className="footer-subscribe mt-5" onSubmit={handleSubmit}>
             <div className="footer-email-field">
-              <Mail size={17} className="shrink-0 text-[#ed1450]" />
+              <Mail size={17} className="shrink-0 text-[#ff4500]" />
               <input type="email" placeholder="Your Email Address" aria-label="Your Email Address" required />
             </div>
             <button type="submit" className="footer-subscribe-button">{subscribed ? 'Subscribed' : 'Subscribe'} <Send size={16} /></button>
@@ -57,9 +63,9 @@ export function Footer() {
         <div>
           <h2 className="footer-heading">Contact Info</h2>
           <div className="mt-5 grid gap-4 text-[13px] leading-5 text-[#c0cbd7]">
-            <p className="footer-detail"><MapPin size={19} /><span>Bole Medhanialem, Near Friendship<br />International Hotel, Addis Ababa, Ethiopia</span></p>
-            <p className="footer-detail"><Phone size={18} /><span>+251 911 145 127&nbsp; | &nbsp;+251 113 662 626</span></p>
-            <p className="footer-detail"><Mail size={18} /><span>varietycomputerplc@gmail.com</span></p>
+            <p className="footer-detail"><MapPin size={19} /><a className="footer-contact-link" href="https://www.google.com/maps/search/?api=1&query=Bole+Medhanialem%2C+Near+Friendship+International+Hotel%2C+Addis+Ababa%2C+Ethiopia" target="_blank" rel="noreferrer">Bole Medhanialem, Near Friendship<br />International Hotel, Addis Ababa, Ethiopia</a></p>
+            <p className="footer-detail"><Phone size={18} /><span><a className="footer-contact-link" href="tel:+251911145127">+251 911 145 127</a>&nbsp; | &nbsp;<a className="footer-contact-link" href="tel:+251113662626">+251 113 662 626</a></span></p>
+            <p className="footer-detail"><Mail size={18} /><a className="footer-contact-link" href="mailto:varietycomputerplc@gmail.com">varietycomputerplc@gmail.com</a></p>
           </div>
           <div className="mt-5 flex gap-3">
             {[{ label: 'Facebook', icon: Facebook }, { label: 'Instagram', icon: Instagram }, { label: 'X', icon: Send }, { label: 'YouTube', icon: Youtube }].map(({ label, icon: Icon }) => (
@@ -68,7 +74,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="footer-bottom">
+      <div className="footer-bottom relative z-10">
         <p>© 2025 Variety Computer PLC. All Rights Reserved.</p>
         <span>Technology for a Better Tomorrow</span>
       </div>
