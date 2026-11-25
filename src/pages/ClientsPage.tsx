@@ -1,10 +1,13 @@
 import type { CSSProperties } from 'react';
-import { ArrowRight, Building2 } from 'lucide-react';
+import { ArrowRight, Building2, FileText } from 'lucide-react';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 import { CONTACT_HASH } from '@/lib/routes';
-import investmentLetter from '@/assets/ethi invest.png';
-import cityAdministrationLetter from '@/assets/coperate .png';
+import cityAdministrationLetter from '@/assets/addis-ababa-city-administration-letter.png';
+import investmentLetterShowcase from '@/assets/ethiopian-investment-commission-letter-showcase.png';
+import supremeCourtLetter from '@/assets/federal-supreme-court-letter-showcase.png';
+import investmentCommissionLetter from '@/assets/ethiopian-investment-commission-appreciation-letter.png';
+import allAppreciationLetters from '@/assets/variety-computer-letters-of-appreciation.pdf';
 
 const clients = [
   'Office of Prime Minister',
@@ -34,8 +37,10 @@ const clients = [
 ];
 
 const recommendationLetters = [
-  { organization: 'Ethiopian Investment Commission', image: investmentLetter },
+  { organization: 'Ethiopian Investment Commission', image: investmentLetterShowcase },
   { organization: 'Addis Ababa City Administration', image: cityAdministrationLetter },
+  { organization: 'Federal Supreme Court', image: supremeCourtLetter },
+  { organization: 'Ethiopian Investment Commission', image: investmentCommissionLetter },
 ];
 
 function ClientRow({ hidden = false }: { hidden?: boolean }) {
@@ -110,26 +115,39 @@ export function ClientsPage() {
             <span className="mx-auto mt-5 block h-[3px] w-20 bg-[#ff4500]" />
           </div>
 
-          <div className="mx-auto mt-12 grid max-w-[1120px] gap-7 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto mt-12 grid max-w-[1320px] gap-7 sm:grid-cols-2 xl:grid-cols-4">
             {recommendationLetters.map(({ organization, image }, index) => (
-              <a
-                key={organization}
-                href={image}
-                target="_blank"
-                rel="noreferrer"
-                className="recommendation-letter-card reveal-up group"
+              <article
+                key={image}
+                className="recommendation-letter-card reveal-up"
                 style={{ animationDelay: `${index * 100}ms` }}
-                aria-label={`View appreciation letter from ${organization}`}
+                onContextMenu={(event) => event.preventDefault()}
               >
                 <div className="recommendation-letter-image">
-                  <img src={image} alt={`Letter of appreciation from ${organization}`} loading="lazy" />
+                  <img
+                    src={image}
+                    alt={`Watermarked letter of appreciation from ${organization}`}
+                    loading="lazy"
+                    draggable={false}
+                  />
                 </div>
                 <div className="p-5 text-center">
                   <h3 className="text-[16px] font-extrabold text-[#112746]">{organization}</h3>
                   <p className="mt-1 text-[13px] font-semibold text-[#7287a1]">Letter of Appreciation</p>
                 </div>
-              </a>
+              </article>
             ))}
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <a
+              href={allAppreciationLetters}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#ff4500] px-7 py-3 text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(255,69,0,0.2)] transition hover:-translate-y-0.5 hover:bg-[#e63e00]"
+            >
+              <FileText size={18} /> View All Appreciation Letters (PDF)
+            </a>
           </div>
         </div>
       </section>

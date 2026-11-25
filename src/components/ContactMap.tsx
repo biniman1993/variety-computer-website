@@ -1,4 +1,5 @@
 import { MapPin } from 'lucide-react';
+import { COMPANY } from '@/lib/company';
 
 export function ContactMap() {
   return (
@@ -35,7 +36,7 @@ export function ContactMap() {
 
       <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/70 bg-white/95 p-4 shadow-[0_10px_24px_rgba(17,39,70,0.12)] backdrop-blur sm:left-6 sm:right-auto sm:max-w-[330px]">
         <p className="text-[13px] font-extrabold text-[#112746]">Variety Computer PLC</p>
-        <p className="mt-1 text-[12px] leading-5 text-[#5f7590]">Bole Medhanialem, Near Friendship International Hotel, Addis Ababa, Ethiopia</p>
+        <a href={COMPANY.mapsUrl} target="_blank" rel="noreferrer" className="mt-1 block text-[12px] leading-5 text-[#5f7590] hover:text-[#ff4500]">{COMPANY.shopAddress}</a>
       </div>
     </div>
   );

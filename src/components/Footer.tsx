@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { CalendarDays, Clock3, Facebook, Instagram, Mail, MapPin, Phone, Send, Youtube } from 'lucide-react';
+import { CalendarDays, Clock3, Facebook, Instagram, Mail, MapPin, Music2, Phone, Send } from 'lucide-react';
 import { BrandMark } from './BrandMark';
+import { WhatsAppIcon } from './SocialRail';
 import { ABOUT_HASH, CONTACT_HASH } from '@/lib/routes';
+import { COMPANY } from '@/lib/company';
 
 const quickLinks = [
   ['Home', '#home'],
@@ -63,13 +65,19 @@ export function Footer() {
         <div>
           <h2 className="footer-heading">Contact Info</h2>
           <div className="mt-5 grid gap-4 text-[13px] leading-5 text-[#c0cbd7]">
-            <p className="footer-detail"><MapPin size={19} /><a className="footer-contact-link" href="https://www.google.com/maps/search/?api=1&query=Bole+Medhanialem%2C+Near+Friendship+International+Hotel%2C+Addis+Ababa%2C+Ethiopia" target="_blank" rel="noreferrer">Bole Medhanialem, Near Friendship<br />International Hotel, Addis Ababa, Ethiopia</a></p>
+            <p className="footer-detail"><MapPin size={19} /><a className="footer-contact-link" href={COMPANY.mapsUrl} target="_blank" rel="noreferrer">{COMPANY.shopAddress}</a></p>
             <p className="footer-detail"><Phone size={18} /><span><a className="footer-contact-link" href="tel:+251911145127">+251 911 145 127</a>&nbsp; | &nbsp;<a className="footer-contact-link" href="tel:+251113662626">+251 113 662 626</a></span></p>
-            <p className="footer-detail"><Mail size={18} /><a className="footer-contact-link" href="mailto:varietycomputerplc@gmail.com">varietycomputerplc@gmail.com</a></p>
+            <p className="footer-detail"><Mail size={18} /><a className="footer-contact-link" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
           </div>
           <div className="mt-5 flex gap-3">
-            {[{ label: 'Facebook', icon: Facebook }, { label: 'Instagram', icon: Instagram }, { label: 'X', icon: Send }, { label: 'YouTube', icon: Youtube }].map(({ label, icon: Icon }) => (
-              <a key={label} href="#contact" className="footer-social" aria-label={label}><Icon size={17} /></a>
+            {[
+              { label: 'Facebook', icon: Facebook, href: 'https://www.facebook.com/varietycomputerplc' },
+              { label: 'WhatsApp', icon: WhatsAppIcon, href: 'https://wa.me/251911145127' },
+              { label: 'TikTok', icon: Music2, href: 'https://www.tiktok.com/@varietycomputerplc' },
+              { label: 'Telegram', icon: Send, href: 'https://t.me/varietycomputerplc' },
+              { label: 'Instagram', icon: Instagram, href: 'https://www.instagram.com/varietycomputerplc' },
+            ].map(({ label, icon: Icon, href }) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" className="footer-social" aria-label={label} title={label}><Icon size={17} /></a>
             ))}
           </div>
         </div>

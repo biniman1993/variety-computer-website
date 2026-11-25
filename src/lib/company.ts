@@ -5,5 +5,10 @@ export const COMPANY = {
   phoneTel: '+251911145127',
   whatsapp: '251911145127',
   email: 'varietycomputerplc@gmail.com',
-  address: 'Bole Medhanialem, Near Friendship International Hotel, Addis Ababa, Ethiopia',
+  infoEmail: 'info@varietycomputerplc.com',
+  salesEmail: 'sales@varietycomputerplc.com',
+  supportEmail: 'support@varietycomputerplc.com',
+  shopAddress: 'Garad Building, 1st Floor, Shop No. 13, Near ELEL Hotel, Kazanchis, Addis Ababa, Ethiopia',
+  officeAddress: 'Garad Building, 11th Floor, Office No. 04, Near ELEL Hotel, Kazanchis, Addis Ababa, Ethiopia',
+  mapsUrl: 'https://maps.app.goo.gl/FockMGP8kUyMKUxE9',
 };
