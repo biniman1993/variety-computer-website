@@ -43,7 +43,7 @@ export function Navbar() {
   }, []);
 
   return (
-        <header className={`fixed inset-x-0 top-0 z-50 border-b-[0.2px] border-white/10 transition-all duration-300 ${isScrolled ? 'bg-[#030609]/85 shadow-[0_6px_24px_rgba(0,0,0,0.18)] backdrop-blur-md' : 'bg-transparent shadow-none backdrop-blur-0'}`}>
+        <header className={`mobile-responsive-navbar fixed inset-x-0 top-0 z-50 border-b-[0.2px] border-white/10 transition-all duration-300 ${isScrolled ? 'bg-[#030609]/85 shadow-[0_6px_24px_rgba(0,0,0,0.18)] backdrop-blur-md' : 'bg-transparent shadow-none backdrop-blur-0'}`}>
       {/* CHANGED: Removed max-w-[1240px] and increased padding (px-8 lg:px-12) to use the full screen width */}
       <div className="mx-auto flex h-[80px] w-full items-center justify-between px-6 lg:px-12">
         
@@ -61,7 +61,7 @@ export function Navbar() {
                 key={link}
                 href={hrefFor(link)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-2 text-[15px] font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-[#ff4500] after:transition-all hover:text-[#ff4500] hover:after:w-full ${isActive ? 'text-[#ff4500]' : 'text-white/90'}`}
+                className={`gradient-nav-link relative py-2 text-[15px] font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:transition-all hover:after:w-full ${isActive ? 'is-active' : 'text-white/90'}`}
               >
                 {link}
               </a>
@@ -75,19 +75,19 @@ export function Navbar() {
           {/* Phone Button */}
           <a
             href="tel:+25191145127"
-            className="group inline-flex items-center gap-2 rounded-full border border-[#ffffff]  px-4 py-1.5 text-[13px] font-semibold text-[#ffffff] transition-all duration-300 hover:bg-transparent hover:text-[#ff4500] hover:shadow-[0_0_15px_rgba(255,69,0,0.4)]"
+            className="gradient-nav-contact group inline-flex items-center gap-2 rounded-full border border-white px-4 py-1.5 text-[13px] font-semibold text-white transition-all duration-300 hover:bg-transparent hover:shadow-[0_0_15px_rgba(255,69,0,0.3)]"
           >
-            <Phone size={14} className="text-[#ffffff] transition-colors group-hover:text-[#ff4500]" />
-            <span className="hidden xl:inline">+251911145127</span>
+            <Phone size={14} className="nav-contact-icon text-white transition-colors" />
+            <span className="nav-contact-label hidden xl:inline">+251911145127</span>
           </a>
 
           {/* Email Button */}
           <a
             href="mailto:varietycomputerplc@gmail.com"
-            className="group inline-flex items-center gap-2 rounded-full border border-[#ffffff] px-4 py-1.5 text-[13px] font-semibold text-[#ffffff] transition-all duration-300 hover:bg-transparent hover:text-[#ff4500] hover:shadow-[0_0_15px_rgba(255,69,0,0.4)]"
+            className="gradient-nav-contact group inline-flex items-center gap-2 rounded-full border border-white px-4 py-1.5 text-[13px] font-semibold text-white transition-all duration-300 hover:bg-transparent hover:shadow-[0_0_15px_rgba(255,69,0,0.3)]"
           >
-            <Mail size={14} className="text-white transition-colors group-hover:text-[#ff4500]" />
-            <span className="hidden xl:inline">varietycomputerplc@gmail.com</span>
+            <Mail size={14} className="nav-contact-icon text-white transition-colors" />
+            <span className="nav-contact-label hidden xl:inline">varietycomputerplc@gmail.com</span>
           </a>
           
         </div>
@@ -100,7 +100,7 @@ export function Navbar() {
 
       {/* Mobile/Tablet Dropdown */}
       {open && (
-        <nav className="border-t border-white/10 bg-[#030609] px-6 py-5 lg:hidden" aria-label="Mobile navigation">
+        <nav className="mobile-nav-panel border-t border-white/10 px-6 py-5 lg:hidden" aria-label="Mobile navigation">
           <div className="flex flex-col gap-5">
             {links.map((link) => {
               const isActive = activeLink === link;
@@ -110,13 +110,13 @@ export function Navbar() {
                   href={hrefFor(link)}
                   onClick={() => setOpen(false)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`border-l-2 pl-3 text-base transition-colors ${isActive ? 'border-[#ff4500] text-[#ff4500]' : 'border-transparent text-white hover:text-[#ff4500]'}`}
+                  className={`gradient-nav-link border-l-2 pl-3 text-base transition-colors ${isActive ? 'is-active border-[#ff4500]' : 'border-transparent text-white'}`}
                 >
                   {link}
                 </a>
               );
             })}
-            <a href="tel:+25191145127" className="text-base text-[#ff4500] sm:hidden">+251911145127</a>
+            <a href="tel:+25191145127" className="gradient-nav-contact text-base sm:hidden">+251911145127</a>
           </div>
         </nav>
       )}

@@ -9,6 +9,10 @@ import {
   Users,
 } from 'lucide-react';
 import { ABOUT_HASH } from '@/lib/routes';
+import thinClientImage from '@/assets/about images/Comment choisir le protocole approprié pour un client léger _.jpeg';
+import laptopAboutImage from '@/assets/about images/laptop.webp';
+import networkCardsImage from '@/assets/about images/Network Cards UK _ High-Speed PC Connectivity.webp';
+import printerAboutImage from '@/assets/about images/printer.webp';
 
 const features = [
   { title: 'Quality Products', description: 'Trusted brands & reliable technology', icon: ShieldCheck },
@@ -18,10 +22,11 @@ const features = [
 ];
 
 const gallery = [
-  { src: 'https://images.pexels.com/photos/16230157/pexels-photo-16230157.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Modern computer workstation with blue screens' },
-  { src: 'https://images.pexels.com/photos/11833899/pexels-photo-11833899.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Modern printer on an office desk' },
-  { src: 'https://images.pexels.com/photos/4280702/pexels-photo-4280702.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Network switch with connected blue cables' },
-  { src: 'https://images.pexels.com/photos/37605911/pexels-photo-37605911.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'IT professional working in a server room' },
+  { src: laptopAboutImage, alt: 'Laptop computer for work and productivity' },
+  { src: printerAboutImage, alt: 'Printer technology for office use' },
+  { src: thinClientImage, alt: 'Thin client computer technology' },
+  { src: networkCardsImage, alt: 'Computer network cards for high-speed connectivity' },
+  
 ];
 
 const stats = [

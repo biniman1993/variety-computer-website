@@ -4,12 +4,12 @@ import { BrandMark } from './BrandMark';
 import { WhatsAppIcon } from './SocialRail';
 import { ABOUT_HASH, CONTACT_HASH } from '@/lib/routes';
 import { COMPANY } from '@/lib/company';
+import thinClientImage from '@/assets/about images/Comment choisir le protocole approprié pour un client léger _.jpeg';
 
 const quickLinks = [
   ['Home', '#home'],
   ['Products', '#products-range'],
   ['About Us', ABOUT_HASH],
-  ['Projects', '#projects'],
   ['Blog', '#blog'],
   ['Contact', CONTACT_HASH],
 ];
@@ -25,9 +25,9 @@ export function Footer() {
   return (
     <footer id="contact" className="site-footer relative overflow-hidden">
       <img
-        src="https://images.pexels.com/photos/37605911/pexels-photo-37605911.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        src={thinClientImage}
         alt=""
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50"
       />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(3,3,3,0.9)_0%,rgba(3,3,3,0.76)_50%,rgba(3,3,3,0.9)_100%)]" />
       <div className="relative z-10 mx-auto grid max-w-[1320px] gap-12 px-6 py-14 sm:px-10 lg:grid-cols-[1.1fr_0.8fr_0.9fr_1fr] lg:gap-10 lg:px-12 lg:py-16">
@@ -41,7 +41,7 @@ export function Footer() {
             </div>
             <button type="submit" className="footer-subscribe-button">{subscribed ? 'Subscribed' : 'Subscribe'} <Send size={16} /></button>
           </form>
-          {subscribed && <p className="mt-3 text-[12px] text-[#ff789c]">Thank you. You are on the list.</p>}
+          {subscribed && <p className="mt-3 text-[12px] text-[#ffffff]">Thank you. You are on the list.</p>}
         </div>
 
         <div>
@@ -66,8 +66,8 @@ export function Footer() {
           <h2 className="footer-heading">Contact Info</h2>
           <div className="mt-5 grid gap-4 text-[13px] leading-5 text-[#c0cbd7]">
             <p className="footer-detail"><MapPin size={19} /><a className="footer-contact-link" href={COMPANY.mapsUrl} target="_blank" rel="noreferrer">{COMPANY.shopAddress}</a></p>
-            <p className="footer-detail"><Phone size={18} /><span><a className="footer-contact-link" href="tel:+251911145127">+251 911 145 127</a>&nbsp; | &nbsp;<a className="footer-contact-link" href="tel:+251113662626">+251 113 662 626</a></span></p>
-            <p className="footer-detail"><Mail size={18} /><a className="footer-contact-link" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
+            <p className="footer-detail"><Phone size={18} /><span><a className="footer-contact-link gradient-contact-detail" href="tel:+251911145127">+251 911 145 127</a>&nbsp; | &nbsp;<a className="footer-contact-link gradient-contact-detail" href="tel:+251113662626">+251 113 662 626</a></span></p>
+            <p className="footer-detail"><Mail size={18} /><a className="footer-contact-link gradient-contact-detail" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
           </div>
           <div className="mt-5 flex gap-3">
             {[

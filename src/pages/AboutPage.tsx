@@ -202,7 +202,7 @@ export function AboutPage() {
             Looking for reliable IT equipment, office technology, or networking solutions? Variety Computer PLC is ready to help you find the right solution for your needs.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={CONTACT_HASH} className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-3 text-[14px] font-extrabold text-[#c90d42] transition-all hover:-translate-y-1 hover:shadow-[0_14px_26px_rgba(0,0,0,0.18)]">
+            <a href={CONTACT_HASH} className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-3 text-[14px] font-extrabold text-[#ff4500] transition-all hover:-translate-y-1 hover:shadow-[0_14px_26px_rgba(0,0,0,0.18)]">
               <Phone size={17} /> Contact Us
             </a>
             <a href="#products" className="inline-flex items-center gap-2 rounded-md border-2 border-white px-6 py-3 text-[14px] font-extrabold text-white transition-all hover:-translate-y-1 hover:bg-white/10">

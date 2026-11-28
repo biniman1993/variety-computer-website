@@ -16,7 +16,6 @@ export function SearchTypewriter() {
     const word = phrases[index];
     const finishedTyping = !deleting && text === word;
     const finishedDeleting = deleting && text === '';
-
     const delay = finishedTyping ? HOLD_MS : finishedDeleting ? PAUSE_MS : deleting ? DELETE_MS : TYPE_MS;
 
     const timer = window.setTimeout(() => {

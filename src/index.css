@@ -28,6 +28,46 @@ a {
   text-decoration: none;
 }
 
+.gradient-nav-link::after {
+  background: linear-gradient(90deg, #ff4500, #ff8c00);
+}
+
+.gradient-nav-link:hover,
+.gradient-nav-link.is-active {
+  background: linear-gradient(90deg, #ff4500, #ff8c00);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.gradient-nav-link:hover::after,
+.gradient-nav-link.is-active::after {
+  width: 100%;
+}
+
+.gradient-nav-contact:hover .nav-contact-label,
+.gradient-nav-contact:hover {
+  background: linear-gradient(90deg, #ff4500, #ff8c00);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.gradient-nav-contact:hover .nav-contact-icon {
+  color: #ff8c00;
+}
+
+.gradient-nav-contact:hover {
+  border-color: #ff8c00;
+}
+
+.gradient-contact-detail:hover {
+  background: linear-gradient(90deg, #ff4500, #ff8c00);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
 .section-kicker {
   color: #ff4500;
   font-family: inherit;
@@ -35,6 +75,21 @@ a {
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.2;
+}
+
+.mobile-nav-panel {
+  background: linear-gradient(145deg, rgba(14, 42, 75, 0.96), rgba(5, 18, 37, 0.95));
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 18px 36px rgba(2, 10, 24, 0.32);
+}
+
+@media (max-width: 1023px) {
+  .mobile-responsive-navbar {
+    background-color: rgba(3, 6, 9, 0.85) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
 }
 
 .feature-card {
@@ -697,21 +752,33 @@ a {
 }
 
 .ethiopian-partner-mark {
-  display: inline-flex;
-  width: 34px;
-  height: 34px;
+  display: block;
+  width: 46px;
+  height: 38px;
   flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: #ff4500;
-  color: white;
-  transition: transform 300ms ease, box-shadow 300ms ease;
+  border-radius: 5px;
+  object-fit: contain;
+  transition: transform 300ms ease;
 }
 
 .ethiopian-partner-chip:hover .ethiopian-partner-mark {
-  transform: rotate(8deg) scale(1.08);
-  box-shadow: 0 6px 14px rgba(255, 69, 0, 0.28);
+  transform: scale(1.08);
+}
+
+.ethiopian-partner-symbol,
+.client-logo-placeholder {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #fff1e9;
+  color: #ff4500;
+}
+
+.ethiopian-partner-symbol {
+  width: 38px;
+  height: 38px;
 }
 
 .brands-row {
@@ -748,8 +815,10 @@ a {
 }
 
 .brand-logo-mark {
+  width: 48px;
+  height: 28px;
   flex: 0 0 auto;
-  color: #ff4500;
+  object-fit: contain;
   transition: transform 300ms ease;
 }
 
@@ -779,21 +848,22 @@ a {
 }
 
 .client-logo-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #071a35;
-  color: white;
-  transition: background-color 300ms ease, transform 300ms ease;
+  width: 48px;
+  height: 40px;
+  border-radius: 5px;
+  object-fit: contain;
+  transition: transform 300ms ease;
 }
 
 .client-logo-chip:hover .client-logo-mark {
-  background: #ff4500;
-  transform: rotate(-8deg);
+  transform: scale(1.08);
+}
+
+.client-logo-placeholder {
+  width: 40px;
+  height: 40px;
 }
 
 .recommendation-letter-card {
@@ -888,6 +958,17 @@ a {
   font-weight: 900;
   letter-spacing: -0.04em;
   box-shadow: 0 7px 15px rgba(10, 78, 135, 0.2);
+}
+
+.organization-logo-mark {
+  width: 54px;
+  height: 45px;
+  border: 1px solid #e2eaf2;
+  border-radius: 9px;
+  background: white;
+  object-fit: contain;
+  padding: 4px;
+  box-shadow: 0 7px 15px rgba(10, 78, 135, 0.12);
 }
 
 .testimonial-control {
@@ -1031,6 +1112,92 @@ a {
   animation: hero-text-out 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.hero-subtitle-line {
+  margin: 0;
+  perspective: 700px;
+}
+
+.hero-subtitle-word {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: hero-subtitle-word-in 720ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation-delay: var(--word-in-delay);
+  will-change: opacity, transform, filter;
+}
+
+.hero-subtitle-line.out .hero-subtitle-word {
+  animation-name: hero-subtitle-word-out;
+  animation-duration: 420ms;
+  animation-delay: var(--word-out-delay);
+}
+
+@keyframes hero-subtitle-word-in {
+  from { opacity: 0; filter: blur(5px); transform: translateY(14px) rotateX(-32deg); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0) rotateX(0); }
+}
+
+@keyframes hero-subtitle-word-out {
+  from { opacity: 1; filter: blur(0); transform: translateY(0) rotateX(0); }
+  to { opacity: 0; filter: blur(3px); transform: translateY(-8px) rotateX(20deg); }
+}
+
+.hero-headline-stage {
+  display: grid;
+  width: 100%;
+  min-height: 4.2em;
+  place-items: center;
+}
+
+.hero-headline-line {
+  margin: 0;
+  animation: hero-text-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-headline-line.out {
+  animation: hero-text-out 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 640px) {
+  .hero-headline-stage {
+    min-height: 3.2em;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-headline-stage {
+    min-height: 3.2em;
+  }
+}
+
+/* Hero entrance and background motion */
+.hero-background {
+  transform: scale(1.04);
+  animation: hero-slow-zoom 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: hero-fade-up 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+.hero-enter-1 { animation-delay: 100ms; }
+.hero-enter-2 { animation-delay: 220ms; }
+.hero-enter-3 { animation-delay: 360ms; }
+.hero-enter-4 { animation-delay: 500ms; }
+.hero-enter-5 { animation-delay: 640ms; }
+
+@keyframes hero-slow-zoom {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.12); }
+}
+
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes reveal-left {
   from { opacity: 0; transform: translateX(-30px); }
   to { opacity: 1; transform: translateX(0); }
@@ -1140,5 +1307,12 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero-background,
+  .hero-enter {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
   }
 }

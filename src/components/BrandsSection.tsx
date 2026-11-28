@@ -1,36 +1,42 @@
 import type { CSSProperties } from 'react';
-import { Cpu } from 'lucide-react';
+
+import acerLogo from '../assets/brandslogo/Acer.webp';
+import apcLogo from '../assets/brandslogo/apc.webp';
+import appleLogo from '../assets/brandslogo/apple.webp';
+import asusLogo from '../assets/brandslogo/asus.webp';
+import brotherLogo from '../assets/brandslogo/Brother.webp';
+import canonLogo from '../assets/brandslogo/Canon.webp';
+import ciscoLogo from '../assets/brandslogo/Cisco.webp';
+import dellLogo from '../assets/brandslogo/Dell.webp';
+import epsonLogo from '../assets/brandslogo/epson.webp';
+import hpLogo from '../assets/brandslogo/HP.webp';
+import huaweiLogo from '../assets/brandslogo/Huawei.webp';
+import lenovoLogo from '../assets/brandslogo/Lenovo.webp';
+import tpLinkLogo from '../assets/brandslogo/TP-Link.webp';
 
 const brands = [
-  'HP',
-  'Lenovo',
-  'Dell',
-  'ASUS',
-  'Acer',
-  'Apple',
-  'Epson',
-  'Canon',
-  'Brother',
-  'Kyocera',
-  'Xerox',
-  'Ricoh',
-  'Cisco',
-  'Huawei',
-  'TP-Link',
-  'Ubiquiti',
-  'HPE',
-  'Fortinet',
-  'MikroTik',
-  'APC',
+  { name: 'HP', logo: hpLogo },
+  { name: 'Lenovo', logo: lenovoLogo },
+  { name: 'Dell', logo: dellLogo },
+  { name: 'ASUS', logo: asusLogo },
+  { name: 'Acer', logo: acerLogo },
+  { name: 'Apple', logo: appleLogo },
+  { name: 'Epson', logo: epsonLogo },
+  { name: 'Canon', logo: canonLogo },
+  { name: 'Brother', logo: brotherLogo },
+  { name: 'Cisco', logo: ciscoLogo },
+  { name: 'Huawei', logo: huaweiLogo },
+  { name: 'TP-Link', logo: tpLinkLogo },
+  { name: 'APC', logo: apcLogo },
 ];
 
 function BrandRow({ hidden = false }: { hidden?: boolean }) {
   return (
     <div className="brands-row" aria-hidden={hidden}>
       {brands.map((brand, index) => (
-        <div key={`${brand}-${hidden ? 'copy' : 'main'}`} className="brand-chip" style={{ '--brand-tilt': index % 2 === 0 ? '-2deg' : '2deg' } as CSSProperties}>
-          <Cpu className="brand-logo-mark" size={19} strokeWidth={2.2} aria-hidden="true" />
-          <span>{brand}</span>
+        <div key={`${brand.name}-${hidden ? 'copy' : 'main'}`} className="brand-chip" style={{ '--brand-tilt': index % 2 === 0 ? '-2deg' : '2deg' } as CSSProperties}>
+          <img className="brand-logo-mark" src={brand.logo} alt="" aria-hidden="true" />
+          <span>{brand.name}</span>
         </div>
       ))}
     </div>

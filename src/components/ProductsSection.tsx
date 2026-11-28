@@ -1,6 +1,19 @@
 import { Laptop, Monitor, Network, Printer, Server } from 'lucide-react';
 import type { ComponentType } from 'react';
 import type { LucideProps } from 'lucide-react';
+import allInOneImage from '@/assets/all in one.webp';
+import accessoriesImage from '@/assets/assesory.webp';
+import businessPcImage from '@/assets/busines.webp';
+import computersImage from '@/assets/desk2.jpg';
+import desktopImage from '@/assets/desktop/desk1.webp';
+import displayImage from '@/assets/display.webp';
+import laptopBigImage from '@/assets/laptop/laptop big.webp';
+import miniPcImage from '@/assets/minpcs.webp';
+import wifiImage from '@/assets/network/WIFI.jpeg';
+import officeComputerImage from '@/assets/office.webp';
+import printersImage from '@/assets/printer/printers.jpeg';
+import serverPhoto from '@/assets/server/server.jpeg';
+import workstationImage from '@/assets/workstations.webp';
 
 interface ProductItem {
   name: string;
@@ -17,51 +30,65 @@ interface ProductCategory {
   items: ProductItem[];
 }
 
-const laptopImage = 'https://images.pexels.com/photos/34140/pexels-photo.jpg?auto=compress&cs=tinysrgb&h=650&w=940';
-const printerImage = 'https://images.pexels.com/photos/11833899/pexels-photo-11833899.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
-const networkImage = 'https://images.pexels.com/photos/17489155/pexels-photo-17489155.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
-const serverImage = 'https://images.pexels.com/photos/37730212/pexels-photo-37730212.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
-const computerImage = 'https://images.pexels.com/photos/16230157/pexels-photo-16230157.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
+const laptopImage = laptopBigImage;
+const businessLaptopImage = 'https://images.pexels.com/photos/8512444/pexels-photo-8512444.jpeg?auto=compress&cs=tinysrgb&w=900';
+const professionalLaptopImage = 'https://images.pexels.com/photos/5668862/pexels-photo-5668862.jpeg?auto=compress&cs=tinysrgb&w=900';
+const highPerformanceLaptopImage = 'https://images.pexels.com/photos/34803991/pexels-photo-34803991.jpeg?auto=compress&cs=tinysrgb&w=900';
+const studentLaptopImage = 'https://images.pexels.com/photos/16420237/pexels-photo-16420237.jpeg?auto=compress&cs=tinysrgb&w=900';
+const premiumLaptopImage = 'https://images.pexels.com/photos/32966915/pexels-photo-32966915.jpeg?auto=compress&cs=tinysrgb&w=900';
+const twoInOneLaptopImage = 'https://images.pexels.com/photos/11833894/pexels-photo-11833894.jpeg?auto=compress&cs=tinysrgb&w=900';
+const gamingLaptopImage = 'https://images.pexels.com/photos/19012049/pexels-photo-19012049.jpeg?auto=compress&cs=tinysrgb&w=900';
+const laptopAccessoriesImage = 'https://images.pexels.com/photos/18505411/pexels-photo-18505411.jpeg?auto=compress&cs=tinysrgb&w=900';
+const laserPrinterImage = 'https://images.pexels.com/photos/7014408/pexels-photo-7014408.jpeg?auto=compress&cs=tinysrgb&w=900';
+const inkjetPrinterImage = 'https://images.pexels.com/photos/23534017/pexels-photo-23534017.jpeg?auto=compress&cs=tinysrgb&w=900';
+const multifunctionPrinterImage = 'https://images.pexels.com/photos/9574509/pexels-photo-9574509.jpeg?auto=compress&cs=tinysrgb&w=900';
+const copierImage = 'https://images.pexels.com/photos/3791246/pexels-photo-3791246.jpeg?auto=compress&cs=tinysrgb&w=900';
+const largeFormatPrinterImage = 'https://images.pexels.com/photos/37340079/pexels-photo-37340079.jpeg?auto=compress&cs=tinysrgb&w=900';
+const scannerImage = 'https://images.pexels.com/photos/6044961/pexels-photo-6044961.jpeg?auto=compress&cs=tinysrgb&w=900';
+const printerImage = printersImage;
+const networkImage = wifiImage;
+const serverImage = serverPhoto;
+const computerImage = computersImage;
 
 const categories: ProductCategory[] = [
   {
     label: 'Computers', icon: Monitor, image: computerImage, title: 'Modern Computers',
     description: 'Powerful, reliable and efficient computers designed to support modern businesses, offices and professional workloads.',
     items: [
-      { name: 'Desktop Computers', description: 'Reliable business desktops for offices.', image: computerImage },
-      { name: 'Business PCs', description: 'Powerful and dependable systems for workplaces.', image: computerImage },
-      { name: 'All-in-One PCs', description: 'Space-saving computing for modern offices.', image: computerImage },
-      { name: 'Workstations', description: 'High-performance systems for demanding workloads.', image: computerImage },
-      { name: 'Mini PCs', description: 'Compact and efficient business solutions.', image: computerImage },
-      { name: 'Professional Displays', description: 'Quality displays for productive work.', image: computerImage },
-      { name: 'Accessories', description: 'Essential peripherals for complete setups.', image: computerImage },
-      { name: 'Office Computers', description: 'Reliable systems for everyday business.', image: computerImage },
+      { name: 'Desktop Computers', description: 'Reliable business desktops for offices.', image: desktopImage },
+      { name: 'Business PCs', description: 'Powerful and dependable systems for workplaces.', image: businessPcImage },
+      { name: 'All-in-One PCs', description: 'Space-saving computing for modern offices.', image: allInOneImage },
+      { name: 'Workstations', description: 'High-performance systems for demanding workloads.', image: workstationImage },
+      { name: 'Mini PCs', description: 'Compact and efficient business solutions.', image: miniPcImage },
+      { name: 'Professional Displays', description: 'Quality displays for productive work.', image: displayImage },
+      { name: 'Accessories', description: 'Essential peripherals for complete setups.', image: accessoriesImage },
+      { name: 'Office Computers', description: 'Reliable systems for everyday business.', image: officeComputerImage },
     ],
   },
   {
     label: 'Laptops', icon: Laptop, image: laptopImage, title: 'Modern Laptops',
     description: 'Discover flexible and dependable laptops designed for business, education, professional work and high-performance computing.',
     items: [
-      { name: 'Business Laptops', description: 'Reliable laptops designed for everyday productivity.', image: laptopImage },
-      { name: 'Professional Laptops', description: 'Powerful performance for demanding workloads.', image: laptopImage },
-      { name: 'High-Performance Laptops', description: 'Advanced power for intensive multitasking.', image: laptopImage },
-      { name: 'Student Laptops', description: 'Practical devices for learning and study.', image: laptopImage },
-      { name: 'Premium Laptops', description: 'Lightweight designs combining power and quality.', image: laptopImage },
-      { name: '2-in-1 Laptops', description: 'Laptop productivity with tablet convenience.', image: laptopImage },
-      { name: 'Gaming Laptops', description: 'High-performance systems for graphics-intensive work.', image: laptopImage },
-      { name: 'Laptop Accessories', description: 'Essentials to complete your laptop setup.', image: laptopImage },
+      { name: 'Business Laptops', description: 'Reliable laptops designed for everyday productivity.', image: businessLaptopImage },
+      { name: 'Professional Laptops', description: 'Powerful performance for demanding workloads.', image: professionalLaptopImage },
+      { name: 'High-Performance Laptops', description: 'Advanced power for intensive multitasking.', image: highPerformanceLaptopImage },
+      { name: 'Student Laptops', description: 'Practical devices for learning and study.', image: studentLaptopImage },
+      { name: 'Premium Laptops', description: 'Lightweight designs combining power and quality.', image: premiumLaptopImage },
+      { name: '2-in-1 Laptops', description: 'Laptop productivity with tablet convenience.', image: twoInOneLaptopImage },
+      { name: 'Gaming Laptops', description: 'High-performance systems for graphics-intensive work.', image: gamingLaptopImage },
+      { name: 'Laptop Accessories', description: 'Essentials to complete your laptop setup.', image: laptopAccessoriesImage },
     ],
   },
   {
     label: 'Printers', icon: Printer, image: printerImage, title: 'Printers',
     description: 'Smart document solutions that help businesses print, scan, copy and manage documents efficiently.',
     items: [
-      { name: 'Laser Printers', description: 'Fast and reliable printing for business needs.', image: printerImage },
-      { name: 'Inkjet Printers', description: 'Quality color printing for offices and education.', image: printerImage },
-      { name: 'Multifunction Printers', description: 'Print, scan, copy, and manage documents.', image: printerImage },
-      { name: 'Heavy-Duty Copiers', description: 'High-volume printing for demanding workplaces.', image: printerImage },
-      { name: 'Large Format Printers', description: 'Professional printing for graphics and designs.', image: printerImage },
-      { name: 'Scanners', description: 'Reliable scanning for efficient digital workflows.', image: printerImage },
+      { name: 'Laser Printers', description: 'Fast and reliable printing for business needs.', image: laserPrinterImage },
+      { name: 'Inkjet Printers', description: 'Quality color printing for offices and education.', image: inkjetPrinterImage },
+      { name: 'Multifunction Printers', description: 'Print, scan, copy, and manage documents.', image: multifunctionPrinterImage },
+      { name: 'Heavy-Duty Copiers', description: 'High-volume printing for demanding workplaces.', image: copierImage },
+      { name: 'Large Format Printers', description: 'Professional printing for graphics and designs.', image: largeFormatPrinterImage },
+      { name: 'Scanners', description: 'Reliable scanning for efficient digital workflows.', image: scannerImage },
     ],
   },
   {

@@ -1,24 +1,48 @@
 import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Landmark, Quote, Star } from 'lucide-react';
+import addisLogo from '@/assets/awardlogo/addis.webp';
+import healthMinistryLogo from '@/assets/awardlogo/helth.webp';
+import airlinesLogo from '@/assets/awardlogo/ethoair.webp';
+import abyssiniaBankLogo from '@/assets/awardlogo/Abyssinia Bank.webp';
+import awashBankLogo from '@/assets/awardlogo/Awash Bank.webp';
+import dashenBankLogo from '@/assets/awardlogo/Dashin Bank.webp';
+import commercialBankLogo from '@/assets/awardlogo/cbe1.webp';
+import globalBankLogo from '@/assets/awardlogo/Global Bank.webp';
+import hibretBankLogo from '@/assets/awardlogo/Hibret Bank.webp';
+import zemenBankLogo from '@/assets/awardlogo/Zemen Bank.webp';
 
-const testimonials = [
+const bankClients = [
+  { name: 'Commercial Bank of Ethiopia', logo: commercialBankLogo },
+  { name: 'Awash Bank', logo: awashBankLogo },
+  { name: 'Dashen Bank', logo: dashenBankLogo },
+  { name: 'Bank of Abyssinia', logo: abyssiniaBankLogo },
+  { name: 'Hibret Bank', logo: hibretBankLogo },
+  { name: 'Zemen Bank', logo: zemenBankLogo },
+  { name: 'Global Bank Ethiopia', logo: globalBankLogo },
+  { name: 'Amhara Bank' },
+];
+
+const testimonials: { organization: string; department: string; mark: string; logo?: string; quote: string }[] = [
   {
     organization: 'Ethiopian Airlines',
     department: 'IT Department',
     mark: 'EA',
+    logo: airlinesLogo,
     quote: 'Variety Computer has been our trusted technology partner. Their team provided excellent support and delivered high-quality equipment on time.',
   },
   {
     organization: 'Ministry of Health',
     department: 'ICT Directorate',
     mark: 'MH',
+    logo: healthMinistryLogo,
     quote: 'We are very satisfied with the quality of products and the professional service provided by Variety Computer. They always respond quickly to our needs.',
   },
   {
     organization: 'Addis Ababa City Administration',
     department: 'IT Department',
     mark: 'AA',
+    logo: addisLogo,
     quote: 'Variety Computer demonstrated strong technical knowledge and delivered the required equipment professionally and on time. We highly recommend them.',
   },
   {
@@ -64,6 +88,15 @@ export function TestimonialsSection() {
           <span className="mx-auto mt-5 block h-[3px] w-20 bg-[#ff4500]" />
         </div>
 
+        <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8" aria-label="Banking clients">
+          {bankClients.map(({ name, logo }) => (
+            <div key={name} className="flex min-h-[92px] flex-col items-center justify-center gap-2 rounded-xl border border-[#dce6ef] bg-white/90 px-3 py-3 text-center shadow-[0_7px_18px_rgba(18,52,93,0.06)]">
+              {logo ? <img src={logo} alt="" className="h-10 w-full object-contain" /> : <span className="flex h-10 w-12 items-center justify-center rounded-lg bg-[#fff1e9] text-[#ff4500]" aria-hidden="true"><Landmark size={21} /></span>}
+              <span className="text-[11px] font-bold leading-4 text-[#34557b]">{name}</span>
+            </div>
+          ))}
+        </div>
+
         <div className="testimonial-stage mt-12">
           <button type="button" onClick={() => setSlide((current) => current <= 0 ? maxSlide : current - 1)} className="testimonial-control testimonial-control-left" aria-label="Previous testimonials">
             <ChevronLeft size={24} />
@@ -73,7 +106,11 @@ export function TestimonialsSection() {
               {testimonials.map((testimonial) => (
                 <article key={testimonial.organization} className="testimonial-card group">
                   <div className="flex items-center gap-3">
-                    <span className="organization-mark">{testimonial.mark}</span>
+                    {testimonial.logo ? (
+                      <img className="organization-mark organization-logo-mark" src={testimonial.logo} alt="" aria-hidden="true" />
+                    ) : (
+                      <span className="organization-mark">{testimonial.mark}</span>
+                    )}
                     <div className="text-left">
                       <h3 className="text-[14px] font-extrabold leading-5 text-[#12345d]">{testimonial.organization}</h3>
                       <p className="text-[12px] text-[#7287a1]">Technology partner</p>

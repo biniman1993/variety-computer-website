@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { ArrowRight, Building2, FileText } from 'lucide-react';
+import { ArrowRight, FileText, Landmark } from 'lucide-react';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 import { CONTACT_HASH } from '@/lib/routes';
@@ -8,32 +8,66 @@ import investmentLetterShowcase from '@/assets/ethiopian-investment-commission-l
 import supremeCourtLetter from '@/assets/federal-supreme-court-letter-showcase.png';
 import investmentCommissionLetter from '@/assets/ethiopian-investment-commission-appreciation-letter.png';
 import allAppreciationLetters from '@/assets/variety-computer-letters-of-appreciation.pdf';
+import ministryPeaceLogo from '@/assets/awardlogo/Ministry of Peace.webp';
+import ministryJusticeLogo from '@/assets/awardlogo/Ministry of Justice.webp';
+import ministryRevenuesLogo from '@/assets/awardlogo/Ministry of Revenues.webp';
+import ministryForeignAffairsLogo from '@/assets/awardlogo/Ministry of Foreign Affairs.webp';
+import ministryTransportLogo from '@/assets/awardlogo/Ministry of Transport and Logistics.webp';
+import ministryWaterLogo from '@/assets/awardlogo/Ministry of Water and Energy.webp';
+import ministryWorksLogo from '@/assets/awardlogo/Ministry of Works and Urban Development.webp';
+import ministryUrbanLogo from '@/assets/awardlogo/Ministry of Urban and Infrastructure Development.webp';
+import ministryInnovationLogo from '@/assets/awardlogo/Ministry of Innovation and Technology.webp';
+import ministryMinesLogo from '@/assets/awardlogo/Ministry of Mines and Petroleum.webp';
+import ministryAgricultureLogo from '@/assets/awardlogo/Ministry of Agriculture.webp';
+import ministryEducationLogo from '@/assets/awardlogo/Ministry of Education.webp';
+import ministryLabourLogo from '@/assets/awardlogo/Ministry of Labour and Skills.webp';
+import ministryWomenLogo from '@/assets/awardlogo/Ministry of Women and Social Affairs.webp';
+import ministryCultureLogo from '@/assets/awardlogo/Ministry of Culture and Tourism.webp';
+import airlinesLogo from '@/assets/awardlogo/ethoair.webp';
+import ethioTelecomLogo from '@/assets/awardlogo/Ethio-telecom.webp';
+import railwaysLogo from '@/assets/awardlogo/Ethiopian Railways Corporation.webp';
+import roadsAuthorityLogo from '@/assets/awardlogo/Ethiopian Roads Authority.webp';
+import commercialBankLogo from '@/assets/awardlogo/cbe1.webp';
+import awashBankLogo from '@/assets/awardlogo/Awash Bank.webp';
+import dashenBankLogo from '@/assets/awardlogo/Dashin Bank.webp';
+import abyssiniaBankLogo from '@/assets/awardlogo/Abyssinia Bank.webp';
+import hibretBankLogo from '@/assets/awardlogo/Hibret Bank.webp';
+import zemenBankLogo from '@/assets/awardlogo/Zemen Bank.webp';
+import globalBankLogo from '@/assets/awardlogo/Global Bank.webp';
 
-const clients = [
-  'Office of Prime Minister',
-  'Ministry of Finance',
-  'Ministry of Defence',
-  'Ministry of Peace',
-  'Ministry of Justice',
-  'Ministry of Revenues',
-  'Ministry of Foreign Affairs',
-  'Ministry of Trade and Regional Integration',
-  'Ministry of Transport and Logistics',
-  'Ministry of Water and Energy',
-  'Ministry of Works and Urban Development',
-  'Ministry of Urban and Infrastructure Development',
-  'Ministry of Innovation and Technology',
-  'Ministry of Mines and Petroleum',
-  'Ministry of Agriculture',
-  'Ministry of Education',
-  'Ministry of Health',
-  'Ministry of Labour and Skills',
-  'Ministry of Women and Social Affairs',
-  'Ministry of Culture and Tourism',
-  'Ethiopian Airlines',
-  'Ethio-telecom',
-  'Ethiopian Railways Corporation',
-  'Ethiopian Roads Authority',
+const clients: { name: string; logo?: string }[] = [
+  { name: 'Office of Prime Minister' },
+  { name: 'Ministry of Finance' },
+  { name: 'Ministry of Defence' },
+  { name: 'Ministry of Peace', logo: ministryPeaceLogo },
+  { name: 'Ministry of Justice', logo: ministryJusticeLogo },
+  { name: 'Ministry of Revenues', logo: ministryRevenuesLogo },
+  { name: 'Ministry of Foreign Affairs', logo: ministryForeignAffairsLogo },
+  { name: 'Ministry of Trade and Regional Integration' },
+  { name: 'Ministry of Transport and Logistics', logo: ministryTransportLogo },
+  { name: 'Ministry of Water and Energy', logo: ministryWaterLogo },
+  { name: 'Ministry of Works and Urban Development', logo: ministryWorksLogo },
+  { name: 'Ministry of Urban and Infrastructure Development', logo: ministryUrbanLogo },
+  { name: 'Ministry of Innovation and Technology', logo: ministryInnovationLogo },
+  { name: 'Ministry of Mines and Petroleum', logo: ministryMinesLogo },
+  { name: 'Ministry of Agriculture', logo: ministryAgricultureLogo },
+  { name: 'Ministry of Education', logo: ministryEducationLogo },
+  { name: 'Ministry of Health' },
+  { name: 'Ministry of Labour and Skills', logo: ministryLabourLogo },
+  { name: 'Ministry of Women and Social Affairs', logo: ministryWomenLogo },
+  { name: 'Ministry of Culture and Tourism', logo: ministryCultureLogo },
+  { name: 'Ethiopian Airlines', logo: airlinesLogo },
+  { name: 'Ethio-telecom', logo: ethioTelecomLogo },
+  { name: 'Ethiopian Railways Corporation', logo: railwaysLogo },
+  { name: 'Ethiopian Roads Authority', logo: roadsAuthorityLogo },
+  { name: 'Commercial Bank of Ethiopia', logo: commercialBankLogo },
+  { name: 'Awash Bank', logo: awashBankLogo },
+  { name: 'Dashen Bank', logo: dashenBankLogo },
+  { name: 'Bank of Abyssinia', logo: abyssiniaBankLogo },
+  { name: 'Hibret Bank', logo: hibretBankLogo },
+  { name: 'Zemen Bank', logo: zemenBankLogo },
+  { name: 'Global Bank Ethiopia', logo: globalBankLogo },
+  { name: 'Amhara Bank' },
 ];
 
 const recommendationLetters = [
@@ -48,12 +82,16 @@ function ClientRow({ hidden = false }: { hidden?: boolean }) {
     <div className="brands-row" aria-hidden={hidden}>
       {clients.map((client, index) => (
         <div
-          key={`${client}-${hidden ? 'copy' : 'main'}`}
+          key={`${client.name}-${hidden ? 'copy' : 'main'}`}
           className="client-logo-chip"
           style={{ '--client-tilt': index % 2 === 0 ? '-1deg' : '1deg' } as CSSProperties}
         >
-          <span className="client-logo-mark"><Building2 size={19} strokeWidth={2.2} /></span>
-          <span>{client}</span>
+          {client.logo ? (
+            <img className="client-logo-mark" src={client.logo} alt="" aria-hidden="true" />
+          ) : client.name === 'Amhara Bank' ? (
+            <span className="client-logo-placeholder" aria-hidden="true"><Landmark size={20} /></span>
+          ) : null}
+          <span>{client.name}</span>
         </div>
       ))}
     </div>
@@ -73,7 +111,7 @@ export function ClientsPage() {
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,26,53,0.62)_0%,rgba(7,26,53,0.92)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-1 bg-[#ff4500]" />
         <div className="relative mx-auto max-w-[900px] text-center reveal-up">
-          <p className="text-[12px] font-extrabold uppercase tracking-[0.2em] text-[#ff789c]">Our Clients</p>
+          <p className="text-[12px] font-extrabold uppercase tracking-[0.2em] text-[#ff4500]">Our Clients</p>
           <h1 className="mt-4 text-[38px] font-extrabold leading-[1.1] tracking-[-0.06em] sm:text-[58px]">Organizations We Serve</h1>
           <p className="mx-auto mt-5 max-w-[700px] text-[16px] leading-7 text-white/80">
             We are proud to work with leading public institutions, national organizations, and businesses across Ethiopia.
@@ -84,7 +122,7 @@ export function ClientsPage() {
       <section className="overflow-hidden bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-[1320px] px-6 text-center sm:px-10 lg:px-12">
           <p className="section-kicker">Trusted Partnerships</p>
-          <h2 className="mt-3 text-[32px] font-extrabold tracking-[-0.055em] sm:text-[46px]">Our Clients</h2>
+          <h2 className="mt-3 text-[32px] font-extrabold tracking-[-0.055em] text-[#ff4500] sm:text-[46px]">Our Clients</h2>
           <p className="mx-auto mt-4 max-w-[680px] text-[15px] leading-7 text-[#7287a1]">Organizations that trust Variety Computer for dependable technology products and professional support.</p>
           <span className="mx-auto mt-5 block h-[3px] w-20 bg-[#ff4500]" />
         </div>

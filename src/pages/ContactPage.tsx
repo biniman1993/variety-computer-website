@@ -5,6 +5,7 @@ import { ContactMap } from '@/components/ContactMap';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 import { COMPANY } from '@/lib/company';
+import desktopComputerImage from '@/assets/Desktop computer .webp';
 
 const PHONE_PRIMARY = '+251 911 145 127';
 const PHONE_SECONDARY = '+251 113 662 626';
@@ -164,7 +165,7 @@ export function ContactPage() {
 
       <section className="relative overflow-hidden bg-[#ff4500] px-6 py-14 text-center text-white sm:px-10">
         <img
-          src="https://images.pexels.com/photos/16230157/pexels-photo-16230157.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+          src={desktopComputerImage}
           alt=""
           className="absolute inset-0 h-full w-full object-cover opacity-70"
         />
@@ -172,7 +173,7 @@ export function ContactPage() {
         <div className="relative z-10 mx-auto max-w-[760px]">
           <h2 className="text-[28px] font-extrabold tracking-[-0.04em] sm:text-[34px]">Ready to start a project with us?</h2>
           <p className="mt-3 text-[15px] leading-7 text-white/90">Our team is available during working hours to help you choose the right technology for your business.</p>
-          <a href="#home" className="mt-7 inline-flex items-center gap-2 rounded-md bg-white px-6 py-3 text-[14px] font-extrabold text-[#c90d42] transition-all hover:-translate-y-1 hover:shadow-[0_14px_26px_rgba(0,0,0,0.18)]">
+          <a href="#home" className="mt-7 inline-flex items-center gap-2 rounded-md bg-white px-6 py-3 text-[14px] font-extrabold text-[#ff4500] transition-all hover:-translate-y-1 hover:shadow-[0_14px_26px_rgba(0,0,0,0.18)]">
             Back to Home <ArrowRight size={17} />
           </a>
         </div>
