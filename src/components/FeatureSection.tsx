@@ -98,11 +98,10 @@ export function FeatureSection() {
 
   return (
     <section id="about" className="overflow-hidden bg-[#f8fafc] text-[#112746]">
-      <div id="products" className="mx-auto max-w-[1320px] px-6 pb-20 pt-20 sm:px-10 lg:px-12 lg:pb-24 lg:pt-24">
+      <div id="products" className="mx-auto max-w-[1320px] px-6 pb-20 pt-12 sm:px-10 lg:px-12 lg:pb-24 lg:pt-16">
         <div className="text-center reveal-up">
-          <p className="section-kicker">Our Best Features</p>
-          <h2 className="mt-2 text-[34px] font-extrabold tracking-[-0.055em] sm:text-[46px]">Why Choose Variety?</h2>
-          <span className="mx-auto mt-4 block h-[3px] w-20 bg-[#ff4500]" />
+          <h2 className="text-[34px] font-extrabold tracking-[-0.055em] sm:text-[46px]">Why Choose Variety?</h2>
+          <span className="mx-auto mt-4 block h-[3px] w-[150px] rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
         </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
@@ -130,7 +129,7 @@ export function FeatureSection() {
           <div className="reveal-right">
             <p className="section-kicker">About Us</p>
             <h2 className="mt-2 text-[32px] font-extrabold leading-[1.08] tracking-[-0.055em] sm:text-[44px]">Welcome to Variety Computer PLC</h2>
-            <span className="mt-5 block h-[3px] w-20 bg-[#ff4500]" />
+            <span className="mt-5 block h-[3px] w-[150px] rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
             <h3 className="mt-5 text-[18px] font-extrabold leading-7 text-[#ff4500] sm:text-[20px]">Where Technology, Quality, and Service Come Together</h3>
             <p className="mt-4 max-w-[580px] text-[16px] leading-7 text-[#6c829d]">From computers and laptops to printers and networking solutions, we provide reliable technology from trusted brands, backed by professional service and support.</p>
             <a href={ABOUT_HASH} className="group mt-7 inline-flex items-center gap-2 rounded-md bg-[#ff4500] px-6 py-3 text-sm font-extrabold text-white shadow-[0_12px_24px_rgba(255,69,0,0.18)] transition-all hover:-translate-y-1 hover:bg-[#e63e00] hover:shadow-[0_16px_30px_rgba(255,69,0,0.28)]">About Us <span className="transition-transform group-hover:translate-x-1">→</span></a>

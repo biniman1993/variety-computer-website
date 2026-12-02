@@ -38,7 +38,7 @@ function SectionHeader({ label, title, subtitle, light = false }: { label: strin
       <p className="text-[12px] font-extrabold uppercase tracking-[0.2em] text-[#ff4500]">{label}</p>
       <h2 className={`mt-3 text-[32px] font-extrabold leading-[1.15] tracking-[-0.05em] sm:text-[44px] ${light ? 'text-white' : 'text-[#112746]'}`}>{title}</h2>
       {subtitle && <p className={`mt-4 text-[16px] leading-7 ${light ? 'text-white/80' : 'text-[#425a76]'}`}>{subtitle}</p>}
-      <span className="mx-auto mt-5 block h-[3px] w-20 bg-[#ff4500]" />
+      <span className="mx-auto mt-5 block h-[3px] w-[150px] rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
     </div>
   );
 }
@@ -53,7 +53,7 @@ export function AboutPage() {
           className="absolute inset-0 h-full w-full object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,26,53,0.55)_0%,rgba(7,26,53,0.92)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[#ff4500]/60" />
+        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
         <div className="relative z-10 mx-auto max-w-[900px] px-6 text-center reveal-up">
           <p className="text-[12px] font-extrabold uppercase tracking-[0.2em] text-[#ff4500]/100">About Variety Computer PLC</p>
           <h1 className="mt-4 text-[38px] font-extrabold leading-[1.1] tracking-[-0.06em] sm:text-[56px]">Technology That Moves Your Business Forward</h1>

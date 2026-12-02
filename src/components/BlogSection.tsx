@@ -9,7 +9,7 @@ export function BlogSection() {
           <p className="section-kicker">Our Blogs</p>
           <h2 className="mt-2 text-[34px] font-extrabold tracking-[-0.06em] sm:text-[48px]">Latest News &amp; Insights</h2>
           <p className="mx-auto mt-3 max-w-[650px] text-[15px] leading-7 text-[#7287a1]">Technology tips, product updates, and helpful insights for your business.</p>
-          <span className="mx-auto mt-4 block h-[3px] w-20 bg-[#ff4500]" />
+          <span className="mx-auto mt-4 block h-[3px] w-[150px] rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
         </div>
 
         <div className="blog-grid mt-8">

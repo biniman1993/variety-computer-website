@@ -73,7 +73,7 @@ export function ContactPage() {
           className="absolute inset-0 h-full w-full object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,26,53,0.55)_0%,rgba(7,26,53,0.92)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[#ff4500]/60" />
+        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
         <div className="relative z-10 mx-auto max-w-[1000px] px-6 text-center reveal-up">
           <p className="section-kicker">Contact Us</p>
           <h1 className="mt-3 text-[38px] font-extrabold leading-[1.1] tracking-[-0.06em] sm:text-[56px]">Let Us Connect</h1>
@@ -96,7 +96,7 @@ export function ContactPage() {
         <div className="text-center reveal-up">
           <p className="section-kicker">Our Locations</p>
           <h2 className="mt-2 text-[32px] font-extrabold tracking-[-0.05em] sm:text-[44px]">Find Us Easily</h2>
-          <span className="mx-auto mt-4 block h-[3px] w-20 bg-[#ff4500]" />
+          <span className="mx-auto mt-4 block h-[3px] w-[150px] rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-stretch">
@@ -126,7 +126,7 @@ export function ContactPage() {
           <div className="text-center reveal-up">
             <p className="section-kicker">Email Us</p>
             <h2 className="mt-2 text-[32px] font-extrabold tracking-[-0.05em] sm:text-[44px]">The Right Team for Your Question</h2>
-            <span className="mx-auto mt-4 block h-[3px] w-20 bg-[#ff4500]" />
+            <span className="mx-auto mt-4 block h-[3px] w-[150px] rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
           </div>
           <div className="mx-auto mt-10 grid max-w-[1100px] gap-5 md:grid-cols-2">
             {EMAIL_CONTACTS.map(({ email, purpose }) => (
@@ -144,7 +144,7 @@ export function ContactPage() {
           <div className="text-center reveal-up">
             <p className="section-kicker">Our Managers</p>
             <h2 className="mt-2 text-[32px] font-extrabold tracking-[-0.05em] sm:text-[44px]">Speak With a Manager</h2>
-            <span className="mx-auto mt-4 block h-[3px] w-20 bg-[#ff4500]" />
+            <span className="mx-auto mt-4 block h-[3px] w-[150px] rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
           </div>
 
           <div className="mx-auto mt-12 grid max-w-[1100px] gap-8 md:grid-cols-2 xl:grid-cols-3">

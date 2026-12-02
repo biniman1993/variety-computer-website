@@ -53,9 +53,8 @@ export function EthiopianPartnersSection() {
     <section className="ethiopian-partners-section overflow-hidden bg-white py-16 text-[#112746] sm:py-20">
       <div className="mx-auto max-w-[1320px] px-6 text-center sm:px-10 lg:px-12">
         <div className="reveal-up">
-          <p className="section-kicker">Trusted Government &amp; Institutional Partners</p>
-          <h2 className="mt-2 text-[32px] font-extrabold tracking-[-0.055em] sm:text-[44px]">Our Ethiopian Partners</h2>
-          <span className="mx-auto mt-4 block h-[3px] w-20 bg-[#ff4500]" />
+          <h2 className="text-[32px] font-extrabold tracking-[-0.055em] sm:text-[44px]">Our Ethiopian Partners</h2>
+          <span className="mx-auto mt-4 block h-[3px] w-[150px] rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
           <p className="mx-auto mt-4 max-w-[720px] text-[15px] leading-7 text-[#7287a1]">
             We work with leading Ethiopian government institutions and public enterprises to deliver reliable technology solutions and build trusted business relationships.
           </p>

@@ -85,7 +85,7 @@ export function TestimonialsSection() {
         <div className="text-center reveal-up">
           <p className="section-kicker">What Our Clients Say</p>
           <h2 className="mx-auto mt-3 max-w-[850px] text-[31px] font-extrabold leading-[1.12] tracking-[-0.055em] sm:text-[45px]">Trusted by Organizations for Quality Technology and Reliable Service.</h2>
-          <span className="mx-auto mt-5 block h-[3px] w-20 bg-[#ff4500]" />
+          <span className="mx-auto mt-5 block h-[3px] w-[150px] rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
         </div>
 
         <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8" aria-label="Banking clients">

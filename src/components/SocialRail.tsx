@@ -1,18 +1,17 @@
-import { Facebook, Instagram, Music2, Send } from 'lucide-react';
+import { Facebook, Music2, Send } from 'lucide-react';
 
 const socials = [
   { label: 'Facebook', href: 'https://www.facebook.com/varietycomputerplc', icon: Facebook, fill: true },
   { label: 'WhatsApp', href: 'https://wa.me/251911145127', icon: WhatsAppIcon },
   { label: 'TikTok', href: 'https://www.tiktok.com/@varietycomputerplc', icon: Music2 },
   { label: 'Telegram', href: 'https://t.me/varietycomputerplc', icon: Send },
-  { label: 'Instagram', href: 'https://www.instagram.com/varietycomputerplc', icon: Instagram },
 ];
 
 export function SocialRail() {
   return (
     <aside className="absolute bottom-7 left-6 z-10 hidden flex-col gap-5 text-white sm:flex lg:left-10" aria-label="Social media links">
       {socials.map(({ label, icon: Icon, href, fill }) => (
-        <a key={label} href={href} aria-label={label} title={label} target="_blank" rel="noreferrer" className="transition-all hover:-translate-y-1 hover:text-[#f20d13]">
+        <a key={label} href={href} aria-label={label} title={label} target="_blank" rel="noreferrer" className="transition-all duration-300 hover:-translate-y-1 hover:text-[#ff6500] hover:drop-shadow-[0_0_8px_rgba(255,101,0,0.65)]">
           <Icon size={23} strokeWidth={2.2} fill={fill ? 'currentColor' : 'none'} />
         </a>
       ))}

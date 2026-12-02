@@ -66,12 +66,11 @@ function ServiceCard({ service }: { service: Service }) {
 
 export function ServicesSection() {
   return (
-    <section id="services" className="overflow-hidden bg-[#f8fafc] py-20 text-[#112746] sm:py-24">
+    <section id="services" className="overflow-hidden bg-[#f8fafc] py-12 text-[#112746] sm:py-16">
       <div className="mx-auto max-w-[1320px] px-6 text-center sm:px-10 lg:px-12">
         <div className="reveal-up">
-          <p className="section-kicker">What We Offer</p>
-          <h2 className="mt-2 text-[38px] font-extrabold tracking-[-0.06em] sm:text-[52px]">Our Services</h2>
-          <span className="mx-auto mt-5 block h-[4px] w-24 bg-[#ff4500]" />
+          <h2 className="text-[38px] font-extrabold tracking-[-0.06em] sm:text-[52px]">Our Services</h2>
+          <span className="mx-auto mt-5 block h-[3px] w-[150px] rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
           <p className="mx-auto mt-5 max-w-[630px] text-[15px] leading-7 text-[#6c829d]">Complete technology solutions for businesses and organizations.</p>
         </div>
       </div>
@@ -85,9 +84,9 @@ export function ServicesSection() {
       </div>
 
       <div className="mx-auto mt-10 flex items-center justify-center gap-4 px-6 text-center text-[13px] font-semibold text-[#6c829d]">
-        <span className="h-px w-14 bg-[#ff4500]" />
+        <span className="h-px w-14 bg-[linear-gradient(90deg,transparent,#ff4500_55%,#ff7a32)] shadow-[0_0_5px_rgba(255,69,0,0.45)]" />
         <span>Explore everything we can do for you</span>
-        <span className="h-px w-14 bg-[#ff4500]" />
+        <span className="h-px w-14 bg-[linear-gradient(90deg,#ff7a32,#ff4500_45%,transparent)] shadow-[0_0_5px_rgba(255,69,0,0.45)]" />
       </div>
     </section>
   );

@@ -1,8 +1,7 @@
-import { ArrowRight, Search } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { HeroHeadlineRotator } from './HeroHeadlineRotator';
 import { HeroTextRotator } from './HeroTextRotator';
 import { Navbar } from './Navbar';
-import { SearchTypewriter } from './SearchTypewriter';
 import { SocialRail } from './SocialRail';
 import heroImage from '../assets/heo image.jpeg';
 import { CONTACT_HASH } from '../lib/routes';
@@ -23,16 +22,13 @@ export function Hero() {
 
       <Navbar />
 
-      {/* Decorative vertical line */}
-      <div className="pointer-events-none absolute bottom-[180px] left-[35px] top-[80px] z-10 hidden w-px bg-gradient-to-b from-white/30 to-white/5 sm:block lg:left-[51px]" aria-hidden="true" />
-
       {/* Hero Content */}
-      <section className="relative z-10 mx-auto flex min-h-screen max-w-[1100px] items-center justify-center px-6 pb-5 pt-24 text-center sm:pt-24">
+      <section className="relative z-10 mx-auto flex min-h-screen max-w-[1100px] items-center justify-center px-6 pb-5 pt-10 text-center sm:pt-10">
         <div className="flex w-full flex-col items-center">
           
           {/* Staggered Animation Wrapper */}
           <div className="hero-enter hero-enter-1">
-            <p className="mb-4 inline-block rounded-full border border-[#ff4500]/30 bg-[#ff4500]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#ff4500] shadow-[0_0_20px_rgba(255,69,0,0.15)] backdrop-blur-sm">
+            <p className="mb-4 inline-block rounded-full border border-[#ff4500]/30 bg-[#ff4500]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-[#ff4500] to-[#ff9a00] shadow-[0_0_20px_rgba(255,69,0,0.15)] backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:drop-shadow-[0_0_10px_rgba(255,120,0,0.65)]">
               Variety Computer PLC
             </p>
           </div>
@@ -41,12 +37,6 @@ export function Hero() {
 
           <div className="hero-enter hero-enter-3 w-full">
             <HeroTextRotator />
-          </div>
-
-          {/* Search Bar (Brought back and styled) */}
-          <div className="hero-enter hero-enter-4 mt-8 flex h-[52px] w-full max-w-[420px] items-center rounded-full border border-white/20 bg-white/5 px-5 text-left shadow-[0_4px_20px_rgba(0,0,0,0.25)] backdrop-blur-md transition-colors hover:border-[#ff4500]/50">
-            <Search size={20} strokeWidth={2.2} className="mr-3 shrink-0 text-[#ff4500]" />
-            <SearchTypewriter />
           </div>
 
           {/* Action Buttons */}

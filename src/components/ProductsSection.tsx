@@ -119,11 +119,11 @@ const categories: ProductCategory[] = [
 
 export function ProductsSection() {
   return (
-    <section id="products-range" className="overflow-hidden bg-[#f8fafc] px-6 py-20 text-[#112746] sm:px-10 sm:py-24 lg:px-12">
+    <section id="products-range" className="overflow-hidden bg-[#f8fafc] py-12 text-[#112746] sm:py-16">
+      <span className="mb-6 block h-px w-full bg-black" aria-hidden="true" />
       <div className="mx-auto max-w-[1320px]">
         <div className="text-center reveal-up">
-          <p className="products-label">Our Products</p>
-          <h2 className="mt-2 text-[34px] font-extrabold tracking-[-0.06em] sm:text-[48px]">Explore Our Product Range</h2>
+          <h2 className="text-[34px] font-extrabold tracking-[-0.06em] sm:text-[48px]">Explore Our Product Range</h2>
           <p className="mx-auto mt-3 max-w-[650px] text-[15px] leading-7 text-[#7287a1]">High-quality technology from trusted brands to meet your business needs.</p>
         </div>
 
@@ -143,7 +143,7 @@ export function ProductsSection() {
                     <div className="relative z-10 mt-auto p-7 text-white sm:p-8">
                       <span className="product-feature-icon"><Icon size={27} /></span>
                       <h4 className="mt-4 text-[29px] font-extrabold tracking-[-0.04em]">{category.title}</h4>
-                      <span className="mt-3 block h-[3px] w-12 bg-[#ff4500]" />
+                      <span className="mt-3 block h-[3px] w-32 rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
                       <p className="mt-4 max-w-[310px] text-[15px] leading-7 text-white/85">{category.description}</p>
                     </div>
                   </div>

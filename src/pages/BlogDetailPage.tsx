@@ -107,7 +107,7 @@ export function BlogDetailPage({ post }: { post: BlogPost }) {
           <div className="text-center reveal-up">
             <p className="section-kicker">Keep Reading</p>
             <h2 className="mt-2 text-[28px] font-extrabold tracking-[-0.05em] sm:text-[36px]">Related Articles</h2>
-            <span className="mx-auto mt-4 block h-[3px] w-20 bg-[#ff4500]" />
+            <span className="mx-auto mt-4 block h-[3px] w-[150px] rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map(({ slug, category: cat, title: t, image: img, icon: RelIcon, date: d }) => (
