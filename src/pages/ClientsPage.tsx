@@ -1,7 +1,7 @@
 import { ArrowRight, FileText, Landmark } from 'lucide-react';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
-import { CONTACT_HASH } from '@/lib/routes';
+import { CONTACT_PATH } from '@/lib/routes';
 import { ETHIOPIAN_PARTNERS } from '@/lib/ethiopianPartners';
 import cityAdministrationLetter from '@/assets/optimized/city-administration-letter.jpg';
 import investmentLetterShowcase from '@/assets/optimized/investment-commission-showcase.jpg';
@@ -71,7 +71,7 @@ export function ClientsPage() {
 
         <div className="mx-auto mt-16 max-w-[760px] px-6 text-center sm:px-10">
           <p className="text-[15px] leading-7 text-[#425a76]">Our partnerships are built on quality, responsiveness, and a shared commitment to helping organizations work better through technology.</p>
-          <a href={CONTACT_HASH} className="group mt-7 inline-flex items-center gap-2 rounded-md bg-[#ff4500] px-6 py-3 text-[14px] font-extrabold text-white shadow-[0_12px_24px_rgba(237,20,80,0.18)] transition-all hover:-translate-y-1 hover:bg-[#c90d42]">
+          <a href={CONTACT_PATH} className="group mt-7 inline-flex items-center gap-2 rounded-md bg-[#ff4500] px-6 py-3 text-[14px] font-extrabold text-white shadow-[0_12px_24px_rgba(237,20,80,0.18)] transition-all hover:-translate-y-1 hover:bg-[#c90d42]">
             Work With Us <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
           </a>
         </div>

@@ -150,7 +150,7 @@ export function ProductsSection() {
                   <div className="product-grid">
                     {category.items.map((item, index) => (
                       <article key={item.name} className="product-item reveal-up" style={{ animationDelay: `${index * 55}ms` }}>
-                        <div className="product-item-image"><img src={item.image} alt="" loading="lazy" decoding="async" /></div>
+                        <div className="product-item-image"><img src={item.image} alt={item.name} loading="lazy" decoding="async" /></div>
                         <div className="min-w-0 text-left">
                           <h4 className="text-[15px] font-extrabold leading-5 text-[#112746]">{item.name}</h4>
                           <p className="mt-2 text-[13px] leading-5 text-[#70859f]">{item.description}</p>

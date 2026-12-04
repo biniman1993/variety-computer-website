@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { ABOUT_HASH, CLIENTS_HASH, CONTACT_HASH } from '@/lib/routes';
+import { ABOUT_HASH, ABOUT_PATH, BLOG_PATH, CLIENTS_HASH, CLIENTS_PATH, CONTACT_HASH, CONTACT_PATH } from '@/lib/routes';
+import { PageSeo } from '@/components/PageSeo';
 
 const AboutPage = lazy(() => import('@/pages/AboutPage').then(({ AboutPage }) => ({ default: AboutPage })));
 const BlogDetailPage = lazy(() => import('@/pages/BlogDetailPage').then(({ BlogDetailPage }) => ({ default: BlogDetailPage })));
@@ -30,16 +31,23 @@ function App() {
     if (target) document.getElementById(target)?.scrollIntoView();
   }, [hash]);
 
+  const path = window.location.pathname.replace(/\/$/, '') || '/';
+  const pathBlogSlug = path.startsWith(BLOG_PATH) ? path.slice(BLOG_PATH.length) : '';
+  const hashBlogSlug = hash.startsWith(BLOG_PREFIX) ? hash.slice(BLOG_PREFIX.length) : '';
+  const blogSlug = pathBlogSlug || hashBlogSlug;
+  const isContact = path === CONTACT_PATH.slice(0, -1) || hash === CONTACT_HASH;
+  const isAbout = path === ABOUT_PATH.slice(0, -1) || hash === ABOUT_HASH;
+  const isClients = path === CLIENTS_PATH.slice(0, -1) || hash === CLIENTS_HASH || hash.startsWith(CLIENTS_PREFIX);
+
   let page = <Home />;
-  if (hash === CONTACT_HASH) page = <ContactPage />;
-  else if (hash === ABOUT_HASH) page = <AboutPage />;
-  else if (hash === CLIENTS_HASH || hash.startsWith(CLIENTS_PREFIX)) page = <ClientsPage />;
-  if (hash.startsWith(BLOG_PREFIX)) {
-    page = <BlogDetailPage slug={hash.slice(BLOG_PREFIX.length)} />;
-  }
+  if (isContact) page = <ContactPage />;
+  else if (isAbout) page = <AboutPage />;
+  else if (isClients) page = <ClientsPage />;
+  if (blogSlug) page = <BlogDetailPage slug={blogSlug} />;
 
   return (
     <Suspense fallback={<div className="min-h-screen bg-[#f8fafc]" aria-busy="true" />}>
+      <PageSeo route={{ path, isAbout, isContact, isClients, blogSlug }} />
       {page}
     </Suspense>
   );

@@ -2,16 +2,16 @@ import { useState, type FormEvent } from 'react';
 import { CalendarDays, Clock3, Facebook, Instagram, Mail, MapPin, Music2, Phone, Send } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { WhatsAppIcon } from './SocialRail';
-import { ABOUT_HASH, CONTACT_HASH } from '@/lib/routes';
+import { ABOUT_PATH, CONTACT_PATH } from '@/lib/routes';
 import { COMPANY } from '@/lib/company';
 import thinClientImage from '@/assets/about images/Comment choisir le protocole approprié pour un client léger _.jpeg';
 
 const quickLinks = [
-  ['Home', '#home'],
-  ['Products', '#products-range'],
-  ['About Us', ABOUT_HASH],
-  ['Blog', '#blog'],
-  ['Contact', CONTACT_HASH],
+  ['Home', '/'],
+  ['Products', '/#products-range'],
+  ['About Us', ABOUT_PATH],
+  ['Blog', '/#blog'],
+  ['Contact', CONTACT_PATH],
 ];
 
 export function Footer() {

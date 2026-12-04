@@ -4,7 +4,7 @@ import { HeroTextRotator } from './HeroTextRotator';
 import { Navbar } from './Navbar';
 import { SocialRail } from './SocialRail';
 import heroImage from '../assets/heo image.jpeg';
-import { CONTACT_HASH } from '../lib/routes';
+import { CONTACT_PATH } from '../lib/routes';
 
 export function Hero() {
   return (
@@ -52,7 +52,7 @@ export function Hero() {
               <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
             </a>
             <a
-              href={CONTACT_HASH}
+              href={CONTACT_PATH}
               className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-white/30 bg-transparent px-8 py-3 text-[15px] font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white/10"
             >
               Contact Our Team

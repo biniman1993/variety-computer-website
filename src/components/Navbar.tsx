@@ -1,23 +1,28 @@
 import { Mail, Phone, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { BrandMark } from './BrandMark';
-import { ABOUT_HASH, CLIENTS_HASH, CONTACT_HASH } from '@/lib/routes';
+import { ABOUT_HASH, ABOUT_PATH, BLOG_PATH, CLIENTS_HASH, CLIENTS_PATH, CONTACT_HASH, CONTACT_PATH } from '@/lib/routes';
 import { COMPANY } from '@/lib/company';
 
 const links = ['Home', 'About', 'Products', 'Clients', 'Contact', 'Blog'];
 
-const routeHashes: Record<string, string> = {
-  Home: '#home',
-  About: ABOUT_HASH,
-  Products: '#products-range',
-  Clients: CLIENTS_HASH,
-  Contact: CONTACT_HASH,
-  Blog: '#blog',
+const routeLinks: Record<string, string> = {
+  Home: '/',
+  About: ABOUT_PATH,
+  Products: '/#products-range',
+  Clients: CLIENTS_PATH,
+  Contact: CONTACT_PATH,
+  Blog: '/#blog',
 };
 
-const hrefFor = (link: string) => routeHashes[link];
+const hrefFor = (link: string) => routeLinks[link];
 
-function getActiveLink(hash: string): string {
+function getActiveLink(hash: string, path: string): string {
+  const normalizedPath = path.replace(/\/$/, '') || '/';
+  if (normalizedPath === ABOUT_PATH.slice(0, -1)) return 'About';
+  if (normalizedPath === CONTACT_PATH.slice(0, -1)) return 'Contact';
+  if (normalizedPath === CLIENTS_PATH.slice(0, -1)) return 'Clients';
+  if (normalizedPath.startsWith(BLOG_PATH)) return 'Blog';
   if (hash === ABOUT_HASH) return 'About';
   if (hash === '#products-range') return 'Products';
   if (hash === CLIENTS_HASH || hash.startsWith(`${CLIENTS_HASH}/`)) return 'Clients';
@@ -28,11 +33,11 @@ function getActiveLink(hash: string): string {
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const [activeLink, setActiveLink] = useState(() => getActiveLink(window.location.hash));
+  const [activeLink, setActiveLink] = useState(() => getActiveLink(window.location.hash, window.location.pathname));
   const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 10);
 
   useEffect(() => {
-    const handleHashChange = () => setActiveLink(getActiveLink(window.location.hash));
+    const handleHashChange = () => setActiveLink(getActiveLink(window.location.hash, window.location.pathname));
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
     window.addEventListener('hashchange', handleHashChange);
     window.addEventListener('scroll', handleScroll, { passive: true });

@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, CalendarDays, Clock3, UserRound } from 'lucide-react';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
-import { CONTACT_HASH } from '@/lib/routes';
+import { CONTACT_PATH } from '@/lib/routes';
 import type { BlogContentBlock } from '@/lib/blogPosts';
 import { blogPosts, getBlogPost } from '@/lib/blogPosts';
 
@@ -64,7 +64,7 @@ export function BlogDetailPage({ slug }: { slug: string }) {
         <Navbar />
         <section className="mx-auto flex w-full max-w-[760px] flex-1 flex-col items-center justify-center px-6 py-24 text-center">
           <h1 className="text-[36px] font-extrabold tracking-[-0.05em]">Article not found</h1>
-          <a href="#blog" className="mt-6 rounded-full bg-[#ff4500] px-6 py-3 text-sm font-extrabold text-white">Back to all articles</a>
+          <a href="/#blog" className="mt-6 rounded-full bg-[#ff4500] px-6 py-3 text-sm font-extrabold text-white">Back to all articles</a>
         </section>
         <Footer />
       </main>
@@ -103,7 +103,7 @@ export function BlogDetailPage({ slug }: { slug: string }) {
             <a href={ctaLink} className="group inline-flex items-center gap-2 rounded-md bg-[#ff4500] px-6 py-3 text-[14px] font-extrabold text-white shadow-[0_12px_24px_rgba(237,20,80,0.18)] transition-all hover:-translate-y-1 hover:bg-[#c90d42]">
               {ctaText} <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </a>
-            <a href={CONTACT_HASH} className="inline-flex items-center gap-2 rounded-md border-2 border-[#ff4500] px-6 py-3 text-[14px] font-extrabold text-[#ff4500] transition-all hover:-translate-y-1 hover:bg-[#ff4500]/5">
+            <a href={CONTACT_PATH} className="inline-flex items-center gap-2 rounded-md border-2 border-[#ff4500] px-6 py-3 text-[14px] font-extrabold text-[#ff4500] transition-all hover:-translate-y-1 hover:bg-[#ff4500]/5">
               Contact Our Team
             </a>
           </div>
@@ -111,7 +111,7 @@ export function BlogDetailPage({ slug }: { slug: string }) {
       </article>
 
       <section className="mx-auto max-w-[820px] px-6 py-16 sm:px-8">
-        <a href="#blog" className="inline-flex items-center gap-2 text-[14px] font-bold text-[#ff4500] transition-colors hover:text-[#c90d42]">
+        <a href="/#blog" className="inline-flex items-center gap-2 text-[14px] font-bold text-[#ff4500] transition-colors hover:text-[#c90d42]">
           <ArrowLeft size={16} /> Back to All Articles
         </a>
       </section>
@@ -125,7 +125,7 @@ export function BlogDetailPage({ slug }: { slug: string }) {
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map(({ slug, category: cat, title: t, image: img, icon: RelIcon, date: d }) => (
-              <a key={slug} href={`#blog/${slug}`} className="group overflow-hidden rounded-2xl border border-[#e4ebf2] bg-white shadow-[0_8px_22px_rgba(7,26,53,0.06)] transition-all hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(7,26,53,0.12)]">
+              <a key={slug} href={`/blog/${slug}/`} className="group overflow-hidden rounded-2xl border border-[#e4ebf2] bg-white shadow-[0_8px_22px_rgba(7,26,53,0.06)] transition-all hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(7,26,53,0.12)]">
                 <div className="relative h-44 overflow-hidden">
                   <img src={img} alt={t} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#071a35]/70 to-transparent" />

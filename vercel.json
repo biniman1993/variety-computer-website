@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "varietycomputerplc.com" }],
+      "destination": "https://www.varietycomputerplc.com/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/about/", "destination": "/index.html" },
+    { "source": "/contact/", "destination": "/index.html" },
+    { "source": "/clients/", "destination": "/index.html" },
+    { "source": "/blog/choose-right-business-laptop/", "destination": "/index.html" },
+    { "source": "/blog/laser-printer-vs-inkjet-printer/", "destination": "/index.html" },
+    { "source": "/blog/setting-up-office-network/", "destination": "/index.html" },
+    { "source": "/blog/why-network-security-matters/", "destination": "/index.html" }
+  ]
+}

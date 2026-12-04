@@ -8,7 +8,7 @@ import {
   Truck,
   Users,
 } from 'lucide-react';
-import { ABOUT_HASH } from '@/lib/routes';
+import { ABOUT_PATH } from '@/lib/routes';
 import thinClientImage from '@/assets/about images/Comment choisir le protocole approprié pour un client léger _.jpeg';
 import laptopAboutImage from '@/assets/about images/laptop.webp';
 import networkCardsImage from '@/assets/about images/Network Cards UK _ High-Speed PC Connectivity.webp';
@@ -132,7 +132,7 @@ export function FeatureSection() {
             <span className="mt-5 block h-[3px] w-[150px] rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
             <h3 className="mt-5 text-[18px] font-extrabold leading-7 text-[#ff4500] sm:text-[20px]">Where Technology, Quality, and Service Come Together</h3>
             <p className="mt-4 max-w-[580px] text-[16px] leading-7 text-[#6c829d]">From computers and laptops to printers and networking solutions, we provide reliable technology from trusted brands, backed by professional service and support.</p>
-            <a href={ABOUT_HASH} className="group mt-7 inline-flex items-center gap-2 rounded-md bg-[#ff4500] px-6 py-3 text-sm font-extrabold text-white shadow-[0_12px_24px_rgba(255,69,0,0.18)] transition-all hover:-translate-y-1 hover:bg-[#e63e00] hover:shadow-[0_16px_30px_rgba(255,69,0,0.28)]">About Us <span className="transition-transform group-hover:translate-x-1">→</span></a>
+            <a href={ABOUT_PATH} className="group mt-7 inline-flex items-center gap-2 rounded-md bg-[#ff4500] px-6 py-3 text-sm font-extrabold text-white shadow-[0_12px_24px_rgba(255,69,0,0.18)] transition-all hover:-translate-y-1 hover:bg-[#e63e00] hover:shadow-[0_16px_30px_rgba(255,69,0,0.28)]">About Us <span className="transition-transform group-hover:translate-x-1">→</span></a>
           </div>
         </div>
       </div>
