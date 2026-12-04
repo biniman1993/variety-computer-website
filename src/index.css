@@ -1245,6 +1245,15 @@ a {
 
 }
 
+.route-transition {
+  animation: route-enter 120ms ease-out both;
+}
+
+@keyframes route-enter {
+  from { opacity: 0.98; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
