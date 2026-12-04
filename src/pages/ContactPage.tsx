@@ -8,7 +8,7 @@ import { COMPANY } from '@/lib/company';
 import desktopComputerImage from '@/assets/Desktop computer .webp';
 
 const PHONE_PRIMARY = '+251 911 145 127';
-const PHONE_SECONDARY = '+251 113 662 626';
+const PHONE_SECONDARY = '+251966269151';
 const EMAIL_CONTACTS = [
   { email: COMPANY.infoEmail, purpose: 'For website visitors, general inquiries and company communication.' },
   { email: COMPANY.salesEmail, purpose: 'For product inquiries, quotations, orders and customers.' },
@@ -70,6 +70,9 @@ export function ContactPage() {
         <img
           src="https://images.pexels.com/photos/7689856/pexels-photo-7689856.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
           alt=""
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,26,53,0.55)_0%,rgba(7,26,53,0.92)_100%)]" />
@@ -167,6 +170,8 @@ export function ContactPage() {
         <img
           src={desktopComputerImage}
           alt=""
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-70"
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,26,53,0.9)_0%,rgba(7,26,53,0.72)_50%,rgba(7,26,53,0.9)_100%)]" />

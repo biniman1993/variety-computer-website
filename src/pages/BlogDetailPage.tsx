@@ -2,8 +2,8 @@ import { ArrowLeft, ArrowRight, CalendarDays, Clock3, UserRound } from 'lucide-r
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 import { CONTACT_HASH } from '@/lib/routes';
-import type { BlogContentBlock, BlogPost } from '@/lib/blogPosts';
-import { blogPosts } from '@/lib/blogPosts';
+import type { BlogContentBlock } from '@/lib/blogPosts';
+import { blogPosts, getBlogPost } from '@/lib/blogPosts';
 
 function ContentBlock({ block }: { block: BlogContentBlock }) {
   switch (block.type) {
@@ -56,14 +56,28 @@ function ContentBlock({ block }: { block: BlogContentBlock }) {
   }
 }
 
-export function BlogDetailPage({ post }: { post: BlogPost }) {
+export function BlogDetailPage({ slug }: { slug: string }) {
+  const post = getBlogPost(slug);
+  if (!post) {
+    return (
+      <main className="flex min-h-screen flex-col bg-[#f8fafc] text-[#112746]">
+        <Navbar />
+        <section className="mx-auto flex w-full max-w-[760px] flex-1 flex-col items-center justify-center px-6 py-24 text-center">
+          <h1 className="text-[36px] font-extrabold tracking-[-0.05em]">Article not found</h1>
+          <a href="#blog" className="mt-6 rounded-full bg-[#ff4500] px-6 py-3 text-sm font-extrabold text-white">Back to all articles</a>
+        </section>
+        <Footer />
+      </main>
+    );
+  }
+
   const { category, title, date, readingTime, image, icon: Icon, intro, content, ctaText, ctaLink } = post;
   const related = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
     <main className="min-h-screen bg-[#f8fafc] text-[#112746]">
       <section className="relative overflow-hidden bg-[#071a35] pb-20 pt-40 text-white sm:pb-24 sm:pt-44">
-        <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
+        <img src={image} alt="" loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-25" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,26,53,0.6)_0%,rgba(7,26,53,0.93)_100%)]" />
         <div className="relative z-10 mx-auto max-w-[800px] px-6 text-center reveal-up">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.15em] text-white">
@@ -113,7 +127,7 @@ export function BlogDetailPage({ post }: { post: BlogPost }) {
             {related.map(({ slug, category: cat, title: t, image: img, icon: RelIcon, date: d }) => (
               <a key={slug} href={`#blog/${slug}`} className="group overflow-hidden rounded-2xl border border-[#e4ebf2] bg-white shadow-[0_8px_22px_rgba(7,26,53,0.06)] transition-all hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(7,26,53,0.12)]">
                 <div className="relative h-44 overflow-hidden">
-                  <img src={img} alt={t} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                  <img src={img} alt={t} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#071a35]/70 to-transparent" />
                   <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#ff4500] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white"><RelIcon size={12} strokeWidth={2.4} /> {cat}</span>
                 </div>

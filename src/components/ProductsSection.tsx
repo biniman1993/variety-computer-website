@@ -1,19 +1,19 @@
 import { Laptop, Monitor, Network, Printer, Server } from 'lucide-react';
 import type { ComponentType } from 'react';
 import type { LucideProps } from 'lucide-react';
-import allInOneImage from '@/assets/all in one.webp';
+import allInOneImage from '@/assets/optimized/all-in-one-pcs.jpg';
 import accessoriesImage from '@/assets/assesory.webp';
-import businessPcImage from '@/assets/busines.webp';
+import businessPcImage from '@/assets/optimized/business-pcs.jpg';
 import computersImage from '@/assets/desk2.jpg';
 import desktopImage from '@/assets/desktop/desk1.webp';
-import displayImage from '@/assets/display.webp';
+import displayImage from '@/assets/optimized/display.jpg';
 import laptopBigImage from '@/assets/laptop/laptop big.webp';
-import miniPcImage from '@/assets/minpcs.webp';
+import miniPcImage from '@/assets/optimized/mini-pcs.jpg';
 import wifiImage from '@/assets/network/WIFI.jpeg';
 import officeComputerImage from '@/assets/office.webp';
 import printersImage from '@/assets/printer/printers.jpeg';
 import serverPhoto from '@/assets/server/server.jpeg';
-import workstationImage from '@/assets/workstations.webp';
+import workstationImage from '@/assets/optimized/workstations.jpg';
 
 interface ProductItem {
   name: string;
@@ -138,7 +138,7 @@ export function ProductsSection() {
                 </div>
                 <div className="grid gap-5 lg:grid-cols-[minmax(300px,0.78fr)_1.5fr]">
                   <div className="product-feature-card group reveal-left">
-                    <img src={category.image} alt={category.title} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                    <img src={category.image} alt={category.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,20,48,0.04)_20%,rgba(3,18,51,0.98)_100%)]" />
                     <div className="relative z-10 mt-auto p-7 text-white sm:p-8">
                       <span className="product-feature-icon"><Icon size={27} /></span>
@@ -150,7 +150,7 @@ export function ProductsSection() {
                   <div className="product-grid">
                     {category.items.map((item, index) => (
                       <article key={item.name} className="product-item reveal-up" style={{ animationDelay: `${index * 55}ms` }}>
-                        <div className="product-item-image"><img src={item.image} alt="" /></div>
+                        <div className="product-item-image"><img src={item.image} alt="" loading="lazy" decoding="async" /></div>
                         <div className="min-w-0 text-left">
                           <h4 className="text-[15px] font-extrabold leading-5 text-[#112746]">{item.name}</h4>
                           <p className="mt-2 text-[13px] leading-5 text-[#70859f]">{item.description}</p>

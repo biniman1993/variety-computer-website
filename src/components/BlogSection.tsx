@@ -16,7 +16,7 @@ export function BlogSection() {
           {blogPosts.map(({ slug, category, title, date, image, icon: Icon }, index) => (
             <a key={slug} href={`#blog/${slug}`} className="blog-card reveal-up group block" style={{ animationDelay: `${index * 80}ms` }}>
               <div className="blog-image-wrap">
-                <img src={image} alt={title} className="blog-image" />
+                <img src={image} alt={title} loading="lazy" decoding="async" className="blog-image" />
                 <span className="blog-image-shade" />
               </div>
               <div className="p-4 pb-5 sm:p-5 sm:pb-6">

@@ -1,75 +1,13 @@
-import type { CSSProperties } from 'react';
 import { ArrowRight, FileText, Landmark } from 'lucide-react';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 import { CONTACT_HASH } from '@/lib/routes';
-import cityAdministrationLetter from '@/assets/addis-ababa-city-administration-letter.png';
-import investmentLetterShowcase from '@/assets/ethiopian-investment-commission-letter-showcase.png';
-import supremeCourtLetter from '@/assets/federal-supreme-court-letter-showcase.png';
-import investmentCommissionLetter from '@/assets/ethiopian-investment-commission-appreciation-letter.png';
+import { ETHIOPIAN_PARTNERS } from '@/lib/ethiopianPartners';
+import cityAdministrationLetter from '@/assets/optimized/city-administration-letter.jpg';
+import investmentLetterShowcase from '@/assets/optimized/investment-commission-showcase.jpg';
+import supremeCourtLetter from '@/assets/optimized/federal-supreme-court-letter.jpg';
+import investmentCommissionLetter from '@/assets/optimized/investment-commission-letter.jpg';
 import allAppreciationLetters from '@/assets/variety-computer-letters-of-appreciation.pdf';
-import ministryPeaceLogo from '@/assets/awardlogo/Ministry of Peace.webp';
-import ministryJusticeLogo from '@/assets/awardlogo/Ministry of Justice.webp';
-import ministryRevenuesLogo from '@/assets/awardlogo/Ministry of Revenues.webp';
-import ministryForeignAffairsLogo from '@/assets/awardlogo/Ministry of Foreign Affairs.webp';
-import ministryTransportLogo from '@/assets/awardlogo/Ministry of Transport and Logistics.webp';
-import ministryWaterLogo from '@/assets/awardlogo/Ministry of Water and Energy.webp';
-import ministryWorksLogo from '@/assets/awardlogo/Ministry of Works and Urban Development.webp';
-import ministryUrbanLogo from '@/assets/awardlogo/Ministry of Urban and Infrastructure Development.webp';
-import ministryInnovationLogo from '@/assets/awardlogo/Ministry of Innovation and Technology.webp';
-import ministryMinesLogo from '@/assets/awardlogo/Ministry of Mines and Petroleum.webp';
-import ministryAgricultureLogo from '@/assets/awardlogo/Ministry of Agriculture.webp';
-import ministryEducationLogo from '@/assets/awardlogo/Ministry of Education.webp';
-import ministryLabourLogo from '@/assets/awardlogo/Ministry of Labour and Skills.webp';
-import ministryWomenLogo from '@/assets/awardlogo/Ministry of Women and Social Affairs.webp';
-import ministryCultureLogo from '@/assets/awardlogo/Ministry of Culture and Tourism.webp';
-import airlinesLogo from '@/assets/awardlogo/ethoair.webp';
-import ethioTelecomLogo from '@/assets/awardlogo/Ethio-telecom.webp';
-import railwaysLogo from '@/assets/awardlogo/Ethiopian Railways Corporation.webp';
-import roadsAuthorityLogo from '@/assets/awardlogo/Ethiopian Roads Authority.webp';
-import commercialBankLogo from '@/assets/awardlogo/cbe1.webp';
-import awashBankLogo from '@/assets/awardlogo/Awash Bank.webp';
-import dashenBankLogo from '@/assets/awardlogo/Dashin Bank.webp';
-import abyssiniaBankLogo from '@/assets/awardlogo/Abyssinia Bank.webp';
-import hibretBankLogo from '@/assets/awardlogo/Hibret Bank.webp';
-import zemenBankLogo from '@/assets/awardlogo/Zemen Bank.webp';
-import globalBankLogo from '@/assets/awardlogo/Global Bank.webp';
-
-const clients: { name: string; logo?: string }[] = [
-  { name: 'Office of Prime Minister' },
-  { name: 'Ministry of Finance' },
-  { name: 'Ministry of Defence' },
-  { name: 'Ministry of Peace', logo: ministryPeaceLogo },
-  { name: 'Ministry of Justice', logo: ministryJusticeLogo },
-  { name: 'Ministry of Revenues', logo: ministryRevenuesLogo },
-  { name: 'Ministry of Foreign Affairs', logo: ministryForeignAffairsLogo },
-  { name: 'Ministry of Trade and Regional Integration' },
-  { name: 'Ministry of Transport and Logistics', logo: ministryTransportLogo },
-  { name: 'Ministry of Water and Energy', logo: ministryWaterLogo },
-  { name: 'Ministry of Works and Urban Development', logo: ministryWorksLogo },
-  { name: 'Ministry of Urban and Infrastructure Development', logo: ministryUrbanLogo },
-  { name: 'Ministry of Innovation and Technology', logo: ministryInnovationLogo },
-  { name: 'Ministry of Mines and Petroleum', logo: ministryMinesLogo },
-  { name: 'Ministry of Agriculture', logo: ministryAgricultureLogo },
-  { name: 'Ministry of Education', logo: ministryEducationLogo },
-  { name: 'Ministry of Health' },
-  { name: 'Ministry of Labour and Skills', logo: ministryLabourLogo },
-  { name: 'Ministry of Women and Social Affairs', logo: ministryWomenLogo },
-  { name: 'Ministry of Culture and Tourism', logo: ministryCultureLogo },
-  { name: 'Ethiopian Airlines', logo: airlinesLogo },
-  { name: 'Ethio-telecom', logo: ethioTelecomLogo },
-  { name: 'Ethiopian Railways Corporation', logo: railwaysLogo },
-  { name: 'Ethiopian Roads Authority', logo: roadsAuthorityLogo },
-  { name: 'Commercial Bank of Ethiopia', logo: commercialBankLogo },
-  { name: 'Awash Bank', logo: awashBankLogo },
-  { name: 'Dashen Bank', logo: dashenBankLogo },
-  { name: 'Bank of Abyssinia', logo: abyssiniaBankLogo },
-  { name: 'Hibret Bank', logo: hibretBankLogo },
-  { name: 'Zemen Bank', logo: zemenBankLogo },
-  { name: 'Global Bank Ethiopia', logo: globalBankLogo },
-  { name: 'Amhara Bank' },
-];
-
 const recommendationLetters = [
   { organization: 'Ethiopian Investment Commission', image: investmentLetterShowcase },
   { organization: 'Addis Ababa City Administration', image: cityAdministrationLetter },
@@ -77,21 +15,20 @@ const recommendationLetters = [
   { organization: 'Ethiopian Investment Commission', image: investmentCommissionLetter },
 ];
 
-function ClientRow({ hidden = false }: { hidden?: boolean }) {
+function ClientGrid() {
   return (
-    <div className="brands-row" aria-hidden={hidden}>
-      {clients.map((client, index) => (
+    <div className="mx-auto mt-14 grid max-w-[1320px] gap-4 px-6 sm:grid-cols-2 sm:px-10 lg:grid-cols-3 lg:px-12 xl:grid-cols-4" aria-label="Organizations served">
+      {ETHIOPIAN_PARTNERS.map((partner) => (
         <div
-          key={`${client.name}-${hidden ? 'copy' : 'main'}`}
-          className="client-logo-chip"
-          style={{ '--client-tilt': index % 2 === 0 ? '-1deg' : '1deg' } as CSSProperties}
+          key={partner.name}
+          className="ethiopian-partner-chip w-full"
         >
-          {client.logo ? (
-            <img className="client-logo-mark" src={client.logo} alt="" aria-hidden="true" />
-          ) : client.name === 'Amhara Bank' ? (
-            <span className="client-logo-placeholder" aria-hidden="true"><Landmark size={20} /></span>
-          ) : null}
-          <span>{client.name}</span>
+          {partner.logo ? (
+            <img className="ethiopian-partner-mark" src={partner.logo} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          ) : (
+            <span className="ethiopian-partner-symbol" aria-hidden="true"><Landmark size={21} /></span>
+          )}
+          <span>{partner.name}</span>
         </div>
       ))}
     </div>
@@ -106,6 +43,9 @@ export function ClientsPage() {
         <img
           src="https://images.pexels.com/photos/17489151/pexels-photo-17489151.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
           alt=""
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,26,53,0.62)_0%,rgba(7,26,53,0.92)_100%)]" />
@@ -127,12 +67,7 @@ export function ClientsPage() {
           <span className="mx-auto mt-5 block h-[3px] w-[150px] rounded-full bg-[linear-gradient(90deg,transparent,#ff4500_22%,#ff7a32_50%,#ff4500_78%,transparent)]" />
         </div>
 
-        <div className="brands-viewport mt-14" aria-label="Organizations served">
-          <div className="brands-track">
-            <ClientRow />
-            <ClientRow hidden />
-          </div>
-        </div>
+        <ClientGrid />
 
         <div className="mx-auto mt-16 max-w-[760px] px-6 text-center sm:px-10">
           <p className="text-[15px] leading-7 text-[#425a76]">Our partnerships are built on quality, responsiveness, and a shared commitment to helping organizations work better through technology.</p>
@@ -166,6 +101,7 @@ export function ClientsPage() {
                     src={image}
                     alt={`Watermarked letter of appreciation from ${organization}`}
                     loading="lazy"
+                    decoding="async"
                     draggable={false}
                   />
                 </div>

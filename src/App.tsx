@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ABOUT_HASH, CLIENTS_HASH, CONTACT_HASH } from '@/lib/routes';
-import { getBlogPost } from '@/lib/blogPosts';
-import { AboutPage } from '@/pages/AboutPage';
-import { BlogDetailPage } from '@/pages/BlogDetailPage';
-import { ContactPage } from '@/pages/ContactPage';
-import { ClientsPage } from '@/pages/ClientsPage';
-import { Home } from '@/pages/Home';
+
+const AboutPage = lazy(() => import('@/pages/AboutPage').then(({ AboutPage }) => ({ default: AboutPage })));
+const BlogDetailPage = lazy(() => import('@/pages/BlogDetailPage').then(({ BlogDetailPage }) => ({ default: BlogDetailPage })));
+const ContactPage = lazy(() => import('@/pages/ContactPage').then(({ ContactPage }) => ({ default: ContactPage })));
+const ClientsPage = lazy(() => import('@/pages/ClientsPage').then(({ ClientsPage }) => ({ default: ClientsPage })));
+const Home = lazy(() => import('@/pages/Home').then(({ Home }) => ({ default: Home })));
 
 const BLOG_PREFIX = '#blog/';
 const CLIENTS_PREFIX = `${CLIENTS_HASH}/`;
@@ -21,7 +21,7 @@ function App() {
 
   useEffect(() => {
     if (hash === CONTACT_HASH || hash === ABOUT_HASH || hash === CLIENTS_HASH || hash.startsWith(BLOG_PREFIX)) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
     const target = hash.startsWith(CLIENTS_PREFIX)
@@ -30,15 +30,19 @@ function App() {
     if (target) document.getElementById(target)?.scrollIntoView();
   }, [hash]);
 
-  if (hash === CONTACT_HASH) return <ContactPage />;
-  if (hash === ABOUT_HASH) return <AboutPage />;
-  if (hash === CLIENTS_HASH || hash.startsWith(CLIENTS_PREFIX)) return <ClientsPage />;
+  let page = <Home />;
+  if (hash === CONTACT_HASH) page = <ContactPage />;
+  else if (hash === ABOUT_HASH) page = <AboutPage />;
+  else if (hash === CLIENTS_HASH || hash.startsWith(CLIENTS_PREFIX)) page = <ClientsPage />;
   if (hash.startsWith(BLOG_PREFIX)) {
-    const slug = hash.slice(BLOG_PREFIX.length);
-    const post = getBlogPost(slug);
-    if (post) return <BlogDetailPage post={post} />;
+    page = <BlogDetailPage slug={hash.slice(BLOG_PREFIX.length)} />;
   }
-  return <Home />;
+
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#f8fafc]" aria-busy="true" />}>
+      {page}
+    </Suspense>
+  );
 }
 
 export default App;

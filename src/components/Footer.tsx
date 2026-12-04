@@ -27,6 +27,8 @@ export function Footer() {
       <img
         src={thinClientImage}
         alt=""
+        loading="lazy"
+        decoding="async"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50"
       />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(3,3,3,0.9)_0%,rgba(3,3,3,0.76)_50%,rgba(3,3,3,0.9)_100%)]" />
@@ -66,7 +68,7 @@ export function Footer() {
           <h2 className="footer-heading">Contact Info</h2>
           <div className="mt-5 grid gap-4 text-[13px] leading-5 text-[#c0cbd7]">
             <p className="footer-detail"><MapPin size={19} /><a className="footer-contact-link" href={COMPANY.mapsUrl} target="_blank" rel="noreferrer">{COMPANY.shopAddress}</a></p>
-            <p className="footer-detail"><Phone size={18} /><span><a className="footer-contact-link gradient-contact-detail" href="tel:+251911145127">+251 911 145 127</a>&nbsp; | &nbsp;<a className="footer-contact-link gradient-contact-detail" href="tel:+251113662626">+251 113 662 626</a></span></p>
+            <p className="footer-detail"><Phone size={18} /><span><a className="footer-contact-link gradient-contact-detail" href="tel:+251911145127">+251 911 145 127</a>&nbsp; | &nbsp;<a className="footer-contact-link gradient-contact-detail" href="tel:+251966269151">+251966269151</a></span></p>
             <p className="footer-detail"><Mail size={18} /><a className="footer-contact-link gradient-contact-detail" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
           </div>
           <div className="mt-5 flex gap-3">

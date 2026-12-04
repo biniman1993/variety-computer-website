@@ -2,6 +2,7 @@ import { Mail, Phone, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { BrandMark } from './BrandMark';
 import { ABOUT_HASH, CLIENTS_HASH, CONTACT_HASH } from '@/lib/routes';
+import { COMPANY } from '@/lib/company';
 
 const links = ['Home', 'About', 'Products', 'Clients', 'Contact', 'Blog'];
 
@@ -74,20 +75,20 @@ export function Navbar() {
           
           {/* Phone Button */}
           <a
-            href="tel:+25191145127"
+            href={`tel:${COMPANY.phoneTel}`}
             className="gradient-nav-contact group inline-flex items-center gap-2 rounded-full border border-white px-4 py-1.5 text-[13px] font-semibold text-white transition-all duration-300 hover:bg-transparent hover:shadow-[0_0_15px_rgba(255,69,0,0.3)]"
           >
             <Phone size={14} className="nav-contact-icon text-white transition-colors" />
-            <span className="nav-contact-label hidden xl:inline">+251911145127</span>
+            <span className="nav-contact-label hidden xl:inline">{COMPANY.phone}</span>
           </a>
 
           {/* Email Button */}
           <a
-            href="mailto:varietycomputerplc@gmail.com"
+            href={`mailto:${COMPANY.email}`}
             className="gradient-nav-contact group inline-flex items-center gap-2 rounded-full border border-white px-4 py-1.5 text-[13px] font-semibold text-white transition-all duration-300 hover:bg-transparent hover:shadow-[0_0_15px_rgba(255,69,0,0.3)]"
           >
             <Mail size={14} className="nav-contact-icon text-white transition-colors" />
-            <span className="nav-contact-label hidden xl:inline">varietycomputerplc@gmail.com</span>
+            <span className="nav-contact-label hidden xl:inline">{COMPANY.email}</span>
           </a>
           
         </div>
@@ -116,7 +117,7 @@ export function Navbar() {
                 </a>
               );
             })}
-            <a href="tel:+25191145127" className="gradient-nav-contact text-base sm:hidden">+251911145127</a>
+            <a href={`tel:${COMPANY.phoneTel}`} className="gradient-nav-contact text-base sm:hidden">{COMPANY.phone}</a>
           </div>
         </nav>
       )}

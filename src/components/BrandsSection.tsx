@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 
 import acerLogo from '../assets/brandslogo/Acer.webp';
 import apcLogo from '../assets/brandslogo/apc.webp';
-import appleLogo from '../assets/brandslogo/apple.webp';
+import appleLogo from '../assets/optimized/apple-logo.png';
 import asusLogo from '../assets/brandslogo/asus.webp';
 import brotherLogo from '../assets/brandslogo/Brother.webp';
 import canonLogo from '../assets/brandslogo/Canon.webp';
@@ -35,7 +35,7 @@ function BrandRow({ hidden = false }: { hidden?: boolean }) {
     <div className="brands-row" aria-hidden={hidden}>
       {brands.map((brand, index) => (
         <div key={`${brand.name}-${hidden ? 'copy' : 'main'}`} className="brand-chip" style={{ '--brand-tilt': index % 2 === 0 ? '-2deg' : '2deg' } as CSSProperties}>
-          <img className="brand-logo-mark" src={brand.logo} alt="" aria-hidden="true" />
+          <img className="brand-logo-mark" src={brand.logo} alt="" aria-hidden="true" loading="lazy" decoding="async" />
           <span>{brand.name}</span>
         </div>
       ))}

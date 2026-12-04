@@ -1,4 +1,4 @@
-import vcpLogo from '@/assets/VCP.png';
+import vcpLogo from '@/assets/optimized/vcp-logo.png';
 
 export function BrandMark() {
   return (

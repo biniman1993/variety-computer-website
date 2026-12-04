@@ -1,46 +1,16 @@
 import { Landmark } from 'lucide-react';
-import airlinesLogo from '@/assets/awardlogo/ethoair.webp';
-import ethioTelecomLogo from '@/assets/awardlogo/Ethio-telecom.webp';
-import railwaysLogo from '@/assets/awardlogo/Ethiopian Railways Corporation.webp';
-import developmentBankLogo from '@/assets/awardlogo/Development Bank of Ethiopia.webp';
-import commercialBankLogo from '@/assets/awardlogo/cbe1.webp';
-import awashBankLogo from '@/assets/awardlogo/Awash Bank.webp';
-import dashenBankLogo from '@/assets/awardlogo/Dashin Bank.webp';
-import abyssiniaBankLogo from '@/assets/awardlogo/Abyssinia Bank.webp';
-import hibretBankLogo from '@/assets/awardlogo/Hibret Bank.webp';
-import zemenBankLogo from '@/assets/awardlogo/Zemen Bank.webp';
-import globalBankLogo from '@/assets/awardlogo/Global Bank.webp';
-
-const partners: { name: string; logo?: string }[] = [
-  { name: 'Ethiopian Airlines', logo: airlinesLogo },
-  { name: 'Ethio Telecom', logo: ethioTelecomLogo },
-  { name: 'Ethiopian Electric Power' },
-  { name: 'Ethiopian Electric Utility' },
-  { name: 'Ethiopian Shipping and Logistics' },
-  { name: 'Ethiopian Railway Corporation', logo: railwaysLogo },
-  { name: 'Development Bank of Ethiopia', logo: developmentBankLogo },
-  { name: 'Ethiopian Insurance Corporation' },
-  { name: 'Ethiopian Investment Holdings' },
-  { name: 'Commercial Bank of Ethiopia', logo: commercialBankLogo },
-  { name: 'Awash Bank', logo: awashBankLogo },
-  { name: 'Dashen Bank', logo: dashenBankLogo },
-  { name: 'Bank of Abyssinia', logo: abyssiniaBankLogo },
-  { name: 'Hibret Bank', logo: hibretBankLogo },
-  { name: 'Zemen Bank', logo: zemenBankLogo },
-  { name: 'Global Bank Ethiopia', logo: globalBankLogo },
-  { name: 'Amhara Bank' },
-];
+import { ETHIOPIAN_PARTNERS } from '@/lib/ethiopianPartners';
 
 function PartnerRow({ hidden = false }: { hidden?: boolean }) {
   return (
     <div className="ethiopian-partners-row" aria-hidden={hidden}>
-      {partners.map((partner) => (
+      {ETHIOPIAN_PARTNERS.map((partner) => (
         <div key={`${partner.name}-${hidden ? 'copy' : 'main'}`} className="ethiopian-partner-chip">
           {partner.logo ? (
-            <img className="ethiopian-partner-mark" src={partner.logo} alt="" aria-hidden="true" />
-          ) : partner.name === 'Amhara Bank' ? (
+            <img className="ethiopian-partner-mark" src={partner.logo} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          ) : (
             <span className="ethiopian-partner-symbol" aria-hidden="true"><Landmark size={21} /></span>
-          ) : null}
+          )}
           <span>{partner.name}</span>
         </div>
       ))}
@@ -61,7 +31,7 @@ export function EthiopianPartnersSection() {
         </div>
       </div>
 
-      <div className="brands-viewport mt-12" aria-label="Ethiopian government and institutional partners">
+      <div className="brands-viewport mt-12" aria-label="Ethiopian government institutions and public enterprise partners">
         <div className="ethiopian-partners-track">
           <PartnerRow />
           <PartnerRow hidden />

@@ -13,6 +13,9 @@ export function Hero() {
       <img
         src={heroImage}
         alt=""
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
         className="hero-background absolute inset-0 h-full w-full object-cover opacity-80"
       />
       

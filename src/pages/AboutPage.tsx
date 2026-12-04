@@ -50,6 +50,9 @@ export function AboutPage() {
         <img
           src="https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
           alt=""
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,26,53,0.55)_0%,rgba(7,26,53,0.92)_100%)]" />
@@ -94,6 +97,8 @@ export function AboutPage() {
             <img
               src="https://images.pexels.com/photos/17489151/pexels-photo-17489151.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
               alt="Server racks in a data center"
+              loading="lazy"
+              decoding="async"
               className="h-[280px] w-full rounded-2xl object-cover shadow-[0_18px_40px_rgba(7,26,53,0.14)] sm:h-[340px]"
             />
             <div className="mt-6 grid grid-cols-2 gap-4">
@@ -145,6 +150,8 @@ export function AboutPage() {
         <img
           src="https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-[#071a35]/75" />
@@ -174,6 +181,8 @@ export function AboutPage() {
           <img
             src="https://images.pexels.com/photos/6804076/pexels-photo-6804076.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
             alt="Team working on computers in a modern office"
+            loading="lazy"
+            decoding="async"
             className="h-[280px] w-full rounded-2xl object-cover shadow-[0_18px_40px_rgba(7,26,53,0.14)] sm:h-[340px]"
           />
           <div className="reveal-up">
@@ -193,6 +202,8 @@ export function AboutPage() {
         <img
           src="https://images.pexels.com/photos/7689856/pexels-photo-7689856.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,26,53,0.9)_0%,rgba(7,26,53,0.72)_50%,rgba(7,26,53,0.9)_100%)]" />

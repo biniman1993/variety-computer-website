@@ -120,7 +120,7 @@ export function FeatureSection() {
           <div className="grid grid-cols-2 gap-2.5 reveal-left">
             {gallery.map((image, index) => (
               <div key={image.src} className="group relative aspect-[1.4] overflow-hidden rounded-xl bg-[#dce4ed] shadow-sm" style={{ animationDelay: `${index * 80}ms` }}>
-                <img src={image.src} alt={image.alt} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                <img src={image.src} alt={image.alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-[#ff4500]/0 transition-colors duration-500 group-hover:bg-[#ff4500]/15" />
               </div>
             ))}
